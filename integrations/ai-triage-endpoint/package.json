@@ -1,0 +1,10 @@
+{
+  "name": "wisertech-ai-triage-endpoint",
+  "private": true,
+  "type": "module",
+  "description": "Endpoint opcional que liga a demonstração de triagem do site a um modelo de IA.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

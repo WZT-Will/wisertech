@@ -3,358 +3,530 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WiserTech | Consultoria em TI & Yser 3D Lab</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        wiser: {
-                            50: '#f0fdfa',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            900: '#134e4a',
-                            accent: '#06b6d4',
-                            blue: '#3b82f6'
-                        },
-                        yser: {
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            bg: '#042f2e'
-                        },
-                        dark: {
-                            bg: '#080c14',
-                            card: 'rgba(15, 23, 42, 0.75)',
-                            border: 'rgba(255, 255, 255, 0.08)'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite'
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' }
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: 0.4 },
-                            '50%': { opacity: 0.8 }
-                        }
-                    }
-                }
-            }
+    <title>WiserTech | Landing pages de alta conversão e IA para negócios · Lavras-MG</title>
+    <meta name="description" content="Landing pages rápidas no celular, estruturadas para busca local e com pré-atendimento por IA antes do WhatsApp. Para negócios e profissões regulamentadas em Lavras-MG e atendimento digital em todo o Brasil.">
+    <link rel="canonical" href="https://www.wisertech.com.br/">
+    <meta name="theme-color" content="#080c14">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="WiserTech">
+    <meta property="og:title" content="WiserTech | Landing pages de alta conversão e IA para negócios">
+    <meta property="og:description" content="Transforme quem te encontra no Google em contato qualificado: site rápido, busca local e pré-atendimento com IA antes do WhatsApp.">
+    <meta property="og:url" content="https://www.wisertech.com.br/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c14'/%3E%3Cpath d='M14 20h7l5 18 6-18h4l6 18 5-18h7l-9 26h-6l-5-16-5 16h-6z' fill='%2322d3ee'/%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "WiserTech",
+        "url": "https://www.wisertech.com.br/",
+        "telephone": "+55-31-97509-5497",
+        "description": "Landing pages de alta conversão, pré-atendimento com IA, automações e suporte de TI para negócios locais e profissões regulamentadas.",
+        "areaServed": [
+            { "@type": "City", "name": "Lavras", "containedInPlace": { "@type": "State", "name": "Minas Gerais" } },
+            { "@type": "Country", "name": "Brasil" }
+        ],
+        "knowsAbout": ["Landing pages", "SEO local", "Chatbot de pré-atendimento com IA", "Automação de atendimento", "Suporte de TI"],
+        "subOrganization": {
+            "@type": "Organization",
+            "name": "Yser 3D Lab",
+            "description": "Impressão 3D sob medida e cartões NFC + QR Code integrados ao Link to Me."
         }
+    }
     </script>
-    <!-- Google Fonts & FontAwesome -->
+
+    <!-- Tailwind CSS (CDN) + configuração do projeto -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind.config.js"></script>
+
+    <!-- Fontes e ícones -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- QR Code Generator Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #080c14;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-card {
-            background: rgba(26, 35, 50, 0.5);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-card:hover {
-            border-color: rgba(6, 182, 212, 0.35);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.2);
-        }
-        .glass-card-yser:hover {
-            border-color: rgba(16, 185, 129, 0.4);
-            box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.25);
-        }
-        /* 3D Flip Card Styles */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-        /* Proportional Card Aspect Ratios */
-        .card-ratio-large {
-            aspect-ratio: 120 / 80;
-            width: 100%;
-            max-width: 440px;
-        }
-        .card-ratio-standard {
-            aspect-ratio: 85 / 54;
-            width: 100%;
-            max-width: 360px;
-        }
-
-        .text-gradient-wiser {
-            background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 50%, #3b82f6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .text-gradient-yser {
-            background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .bg-grid {
-            background-size: 36px 36px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #080c14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="bg-grid antialiased text-gray-200">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
     <!-- NAVIGATION HEADER -->
     <header class="fixed top-4 inset-x-0 z-50 max-w-7xl mx-auto px-4 sm:px-6">
-        <nav class="glass-panel rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl border border-white/10">
+        <nav class="glass-panel rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl border border-white/10" aria-label="Principal">
             <!-- Brand Logo -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('wiser')">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-teal-500 to-blue-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-cyan-500/20">
-                    W
-                </div>
-                <div>
+            <button type="button" class="flex items-center space-x-3 text-left" onclick="switchTab('wiser')" aria-label="WiserTech — página inicial">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center font-extrabold text-cyan-300" aria-hidden="true">W</span>
+                <span>
                     <span class="font-extrabold text-lg tracking-tight text-white">WISER<span class="text-cyan-400">TECH</span></span>
-                    <span class="text-[10px] block text-gray-400 -mt-1 font-mono tracking-wider">CONSULTORIA & LAB</span>
-                </div>
-            </div>
+                    <span class="text-[10px] block text-gray-400 -mt-1 font-mono tracking-wider">SITES, IA & LAB</span>
+                </span>
+            </button>
 
             <!-- Central Tab Selector -->
             <div class="hidden md:flex items-center bg-slate-900/90 p-1.5 rounded-full border border-white/10 text-sm font-medium">
-                <button id="nav-wiser" onclick="switchTab('wiser')" class="px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 bg-cyan-500/20 text-cyan-300 font-semibold shadow-sm">
-                    <i class="fa-solid fa-laptop-code text-xs"></i>
-                    <span>Consultoria em TI</span>
+                <button id="nav-wiser" type="button" aria-pressed="true" onclick="switchTab('wiser')" class="px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 bg-white/10 text-white font-semibold shadow-sm">
+                    <i class="fa-solid fa-laptop-code text-xs text-cyan-300" aria-hidden="true"></i>
+                    <span>Sites & IA</span>
                 </button>
-                <button id="nav-yser" onclick="switchTab('yser')" class="px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 text-gray-400 hover:text-white">
-                    <i class="fa-solid fa-cube text-xs text-emerald-400"></i>
+                <button id="nav-yser" type="button" aria-pressed="false" onclick="switchTab('yser')" class="px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-cube text-xs text-emerald-400" aria-hidden="true"></i>
                     <span>Yser 3D Lab</span>
                     <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">Impressão & NFC</span>
                 </button>
             </div>
 
             <!-- WhatsApp Direct CTA -->
-            <div class="flex items-center space-x-3">
-                <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20WiserTech." target="_blank" class="inline-flex items-center space-x-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold px-4 py-2 rounded-full text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-emerald-500/20">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span class="hidden sm:inline">Falar no WhatsApp</span>
+            <div class="flex items-center space-x-2">
+                <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20WiserTech." target="_blank" rel="noopener" class="inline-flex items-center space-x-2 border border-white/15 bg-white/5 text-white font-semibold px-4 py-2 rounded-full text-sm hover:bg-white/10 transition" aria-label="Falar no WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-base text-emerald-400" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">WhatsApp</span>
                 </a>
 
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-300 hover:text-white p-2">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden text-gray-300 hover:text-white p-2" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden glass-panel rounded-2xl mt-2 p-4 border border-white/10 shadow-2xl flex-col space-y-3">
-            <button onclick="switchTab('wiser'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800/80 text-cyan-400 font-semibold flex items-center space-x-3">
-                <i class="fa-solid fa-laptop-code"></i>
-                <span>WiserTech - Consultoria em TI</span>
+            <button type="button" onclick="switchTab('wiser'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800/80 text-cyan-300 font-semibold flex items-center space-x-3">
+                <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                <span>WiserTech — Sites, IA e TI</span>
             </button>
-            <button onclick="switchTab('yser'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800/80 text-emerald-400 font-semibold flex items-center space-x-3">
-                <i class="fa-solid fa-cube"></i>
+            <div class="grid grid-cols-2 gap-2 px-1 text-sm">
+                <a href="#servicos" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Serviços</a>
+                <a href="#demo-ia" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Demo de IA</a>
+                <a href="#processo" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Como funciona</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Dúvidas</a>
+            </div>
+            <button type="button" onclick="switchTab('yser'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800/80 text-emerald-400 font-semibold flex items-center space-x-3">
+                <i class="fa-solid fa-cube" aria-hidden="true"></i>
                 <span>Yser 3D Lab (Impressão 3D & NFC)</span>
             </button>
         </div>
     </header>
 
+    <div id="conteudo"></div>
+
     <!-- ========================================== -->
-    <!-- DIVISION 1: WISERTECH IT CONSULTING        -->
+    <!-- DIVISION 1: WISERTECH — SITES, IA E TI     -->
     <!-- ========================================== -->
-    <main id="view-wiser" class="pt-28 pb-20 transition-opacity duration-300">
-        
-        <!-- Hero Section -->
-        <section class="relative px-4 sm:px-6 max-w-7xl mx-auto pt-12 pb-20 text-center">
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <main id="view-wiser" class="pt-28 transition-opacity duration-300">
 
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold text-cyan-300 mb-6 border border-cyan-500/30">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span>Parceiro Estratégico em Tecnologia para Sua Empresa</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-tight mb-6">
-                Tecnologia descomplicada para seu <span class="text-gradient-wiser">negócio evoluir.</span>
-            </h1>
-
-            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
-                A WiserTech oferece consultoria especializada em TI, garantindo estabilidade, segurança e eficiência para a infraestrutura tecnológica da sua empresa. Deixe a TI conosco e foque no crescimento do seu negócio.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-                <a href="#wiser-services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold hover:brightness-110 transition shadow-xl shadow-cyan-500/20 flex items-center justify-center space-x-2">
-                    <span>Nossos Serviços de TI</span>
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                </a>
-                <button onclick="switchTab('yser')" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-emerald-400 font-semibold hover:bg-emerald-500/10 transition border border-emerald-500/30 flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-cube"></i>
-                    <span>Conhecer Yser 3D Lab</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- IT Services Grid -->
-        <section id="wiser-services" class="px-4 sm:px-6 max-w-7xl mx-auto py-16">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-2">Soluções Corporativas</h2>
-                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Serviços de Consultoria & TI</h3>
-                <p class="text-gray-400 text-sm max-w-2xl mx-auto mt-2">Atendimento ágil e preventivo adaptado à rotina e necessidade da sua empresa.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Service 1 -->
-                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-5 border border-cyan-500/20">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Consultoria em TI Estratégica</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Diagnóstico completo da sua infraestrutura. Planejamento de investimentos, redução de custos e alinhamento da tecnologia aos objetivos estratégicos da empresa.
-                        </p>
-                    </div>
-                    <ul class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-4">
-                        <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-2"></i> Diagnóstico Tecnológico</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-2"></i> Planejamento de Metas & ROI</li>
-                    </ul>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-5 border border-blue-500/20">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Redes & Segurança da Informação</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Implementação de redes corporativas seguras, Firewalls, políticas de backup em nuvem, controle de acessos e proteção contra perda de dados.
-                        </p>
-                    </div>
-                    <ul class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-4">
-                        <li class="flex items-center"><i class="fa-solid fa-check text-blue-400 mr-2"></i> Proteção de Dados & Backup</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-blue-400 mr-2"></i> Configuração de Redes & Wi-Fi</li>
-                    </ul>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-5 border border-teal-500/20">
-                            <i class="fa-solid fa-headset"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Suporte Técnico Especializado</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Atendimento presencial e remoto contínuo. Resolução ágil de problemas em computadores, servidores, periféricos e sistemas do dia a dia.
-                        </p>
-                    </div>
-                    <ul class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-4">
-                        <li class="flex items-center"><i class="fa-solid fa-check text-teal-400 mr-2"></i> Suporte Presencial & Remoto</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-teal-400 mr-2"></i> Manutenção Preventiva</li>
-                    </ul>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-5 border border-purple-500/20">
-                            <i class="fa-solid fa-sliders"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Otimização de Processos Digitais</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Implementação e configuração de softwares de gestão, e-mails corporativos, armazenamento na nuvem e automação de fluxos operacionais.
-                        </p>
-                    </div>
-                    <ul class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-4">
-                        <li class="flex items-center"><i class="fa-solid fa-check text-purple-400 mr-2"></i> Migração para Nuvem</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-purple-400 mr-2"></i> Integração de Sistemas</li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Why Choose Us -->
-        <section class="px-4 sm:px-6 max-w-7xl mx-auto py-12">
-            <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                    <div>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-                            Por que sua empresa precisa de uma TI gerenciada pela WiserTech?
-                        </h3>
-                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
-                            Paradas não planejadas em computadores e redes causam prejuízos e travam operações. Nosso compromisso é manter o ambiente computacional da sua empresa seguro, atualizado e 100% disponível.
-                        </p>
-                        <div class="space-y-3">
-                            <div class="flex items-start space-x-3">
-                                <i class="fa-solid fa-circle-check text-cyan-400 text-lg mt-0.5"></i>
-                                <div>
-                                    <h5 class="text-white font-semibold text-sm">Foco Total no seu Negócio</h5>
-                                    <p class="text-xs text-gray-400">Sua equipe foca nas vendas e atendimentos enquanto cuidamos da tecnologia.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <i class="fa-solid fa-circle-check text-cyan-400 text-lg mt-0.5"></i>
-                                <div>
-                                    <h5 class="text-white font-semibold text-sm">Prevenção contra Vulnerabilidades</h5>
-                                    <p class="text-xs text-gray-400">Proteção ativa de dados essenciais da empresa contra falhas ou ataques.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="glass-card p-6 rounded-2xl bg-slate-900/90 border border-cyan-500/20 text-center">
-                        <h4 class="text-lg font-bold text-white mb-2">Solicitar Diagnóstico de TI</h4>
-                        <p class="text-xs text-gray-400 mb-6">Fale diretamente com um especialista para avaliar a TI da sua empresa.</p>
-                        <a href="https://wa.me/5531975095497?text=Gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20de%20TI" target="_blank" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm hover:brightness-110 transition shadow-lg shadow-cyan-500/20 flex items-center justify-center space-x-2">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Falar no WhatsApp Agora</span>
+        <!-- HERO -->
+        <section class="px-4 sm:px-6 max-w-6xl mx-auto pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <p class="w-eyebrow mb-5">Landing pages · IA aplicada · Lavras-MG e todo o Brasil</p>
+                    <h1 class="text-[2.25rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-white">
+                        Transforme quem te encontra no Google em contato qualificado.
+                    </h1>
+                    <p class="mt-6 text-lg text-slate-300 leading-relaxed max-w-xl">
+                        Seu negócio já é bem avaliado. A WiserTech cria a página que sustenta essa reputação: rápida no celular, pensada para a busca local e com pré-atendimento por IA que entrega cada contato ao WhatsApp já organizado.
+                    </p>
+                    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="w-btn-primary">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span>Conversar sobre meu projeto</span>
+                        </a>
+                        <a href="#demo-ia" class="w-btn-secondary">
+                            <span>Testar a triagem com IA</span>
+                            <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
                         </a>
                     </div>
+                    <ul class="mt-10 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-slate-300 max-w-xl">
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Domínio e conteúdo registrados em seu nome</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Feita primeiro para o celular</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Textos adequados ao seu conselho de classe</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Menos perguntas repetidas na recepção</li>
+                    </ul>
+                </div>
+
+                <!-- Exemplo do resumo entregue ao WhatsApp -->
+                <div class="lg:col-span-5">
+                    <figure class="w-card p-5 sm:p-6 max-w-md mx-auto lg:ml-auto">
+                        <figcaption class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>Contato recebido</span>
+                            <span class="text-xs text-slate-500">Exemplo ilustrativo</span>
+                        </figcaption>
+                        <div class="wa-bubble p-4 text-[14px] leading-relaxed text-slate-200">
+                            <p class="mb-2">Olá! Vim pelo site e fiz o pré-atendimento.</p>
+                            <ul class="space-y-1">
+                                <li><span class="text-slate-400">Projeto:</span> Energia solar residencial</li>
+                                <li><span class="text-slate-400">Conta de luz média:</span> R$ 800 a R$ 2.000</li>
+                                <li><span class="text-slate-400">Cidade/bairro:</span> Lavras – Centro</li>
+                                <li><span class="text-slate-400">Momento:</span> Quero instalar em até 3 meses</li>
+                            </ul>
+                            <p class="mt-3 pt-3 border-t border-white/10 text-cyan-200 text-[13px]">Prioridade sugerida: alta — pronto para visita técnica</p>
+                        </div>
+                        <p class="mt-4 text-sm text-slate-400 leading-relaxed">Sua equipe abre a conversa sabendo o que o cliente precisa, onde ele está e quando quer começar.</p>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMA -->
+        <section id="problema" class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">O problema</p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Boa reputação no Google não garante que o cliente chegue até você.</h2>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Quem pesquisa compara em segundos. Se a próxima tela não transmite autoridade nem responde o básico, o contato vai para o concorrente ou chega sem contexto.</p>
+                </div>
+                <div class="mt-12 grid md:grid-cols-3 gap-5">
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-regular fa-images"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Só redes sociais</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">O algoritmo decide quem vê seu conteúdo, as informações ficam espalhadas entre posts e o Google tem pouco para mostrar quando alguém busca o seu serviço na cidade.</p>
+                    </article>
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-link"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Página de links como único endereço</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">É um ótimo atalho para cartão e bio, mas não substitui um site: não explica serviços, não ranqueia em buscas locais e não fica num domínio que é seu.</p>
+                    </article>
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Atendimento 100% manual no WhatsApp</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">A recepção responde as mesmas perguntas o dia todo, curiosos ocupam o tempo de quem quer fechar e o orçamento começa sem saber o essencial.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="w-section w-divider px-4 sm:px-6">
+            <span id="wiser-services" aria-hidden="true"></span><!-- âncora antiga mantida para links já divulgados -->
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">O que entregamos</p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Presença digital medida pelo que ela traz de contato.</h2>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Cada entrega tem um objetivo de negócio claro. A tecnologia é o meio, não o argumento.</p>
+                </div>
+
+                <div class="mt-12 grid lg:grid-cols-3 gap-5">
+                    <!-- Landing pages (principal) -->
+                    <article class="w-card p-7 sm:p-8 lg:col-span-2 lg:row-span-2 flex flex-col">
+                        <span class="w-icon text-cyan-300" aria-hidden="true"><i class="fa-solid fa-display"></i></span>
+                        <h3 class="mt-5 text-2xl font-semibold text-white">Landing pages de alta conversão</h3>
+                        <p class="mt-3 text-[16px] text-slate-300 leading-relaxed max-w-xl">Uma página objetiva, com a informação que o cliente procura antes de chamar: o que você faz, para quem, onde atende e qual o próximo passo.</p>
+                        <ul class="mt-7 grid sm:grid-cols-2 gap-5 text-[15px]">
+                            <li>
+                                <p class="font-medium text-white flex gap-2.5"><i class="fa-solid fa-gauge-high w-check mt-1" aria-hidden="true"></i>Abre rápido no 4G</p>
+                                <p class="mt-1 text-slate-400 leading-relaxed pl-7">Código enxuto e imagens otimizadas para quem chega pelo Google Maps ou por anúncio.</p>
+                            </li>
+                            <li>
+                                <p class="font-medium text-white flex gap-2.5"><i class="fa-solid fa-location-dot w-check mt-1" aria-hidden="true"></i>Estrutura para busca local</p>
+                                <p class="mt-1 text-slate-400 leading-relaxed pl-7">Títulos, dados estruturados e conteúdo por serviço e região, alinhados ao seu Perfil da Empresa no Google.</p>
+                            </li>
+                            <li>
+                                <p class="font-medium text-white flex gap-2.5"><i class="fa-solid fa-filter w-check mt-1" aria-hidden="true"></i>Filtra curiosos</p>
+                                <p class="mt-1 text-slate-400 leading-relaxed pl-7">Texto que deixa claro escopo, perfil atendido e próximos passos, para o contato já chegar alinhado.</p>
+                            </li>
+                            <li>
+                                <p class="font-medium text-white flex gap-2.5"><i class="fa-solid fa-key w-check mt-1" aria-hidden="true"></i>Domínio sob seu controle</p>
+                                <p class="mt-1 text-slate-400 leading-relaxed pl-7">Endereço próprio registrado em seu nome. Você não fica refém de plataforma nem de fornecedor.</p>
+                            </li>
+                        </ul>
+                        <div class="mt-auto pt-8">
+                            <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Quero%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-cyan-300 font-medium hover:text-cyan-200">
+                                Pedir um diagnóstico da minha presença online <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Pré-atendimento com IA</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Assistente na própria página que tira dúvidas iniciais, faz a triagem e encaminha ao WhatsApp com um resumo pronto para a equipe.</p>
+                        <a href="#ia" class="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200">Entender o fluxo <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Profissões regulamentadas</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Visual sóbrio e texto informativo, escritos considerando as regras de publicidade da OAB, CFO, CFP, COFFITO, CFC e CFMV.</p>
+                        <a href="#nichos" class="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200">Ver nichos atendidos <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="w-card p-6 sm:p-7">
+                        <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Automações e integrações</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Contatos do site direto para planilha ou CRM, avisos para a equipe, agendamento e respostas padrão sem retrabalho.</p>
+                    </article>
+
+                    <article class="w-card p-6 sm:p-7 lg:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                            <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">Infraestrutura e suporte de TI</h3>
+                                <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">A base que mantém a operação de pé: redes e Wi-Fi corporativo, backup em nuvem, segurança e controle de acessos, e-mail profissional e suporte presencial ou remoto com manutenção preventiva.</p>
+                                <a href="https://wa.me/5531975095497?text=Gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20de%20TI" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200">Solicitar diagnóstico de TI <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA A IA -->
+        <section id="ia" class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+                    <div class="lg:col-span-5">
+                        <p class="w-eyebrow mb-3">IA antes do WhatsApp</p>
+                        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Sua equipe recebe contexto, não “oi, quanto custa?”.</h2>
+                        <p class="mt-4 text-lg text-slate-400 leading-relaxed">O assistente conversa com o visitante na própria página, faz as perguntas que a recepção faria e entrega um resumo estruturado ao WhatsApp. O atendimento humano começa do ponto certo.</p>
+
+                        <div class="mt-8 w-card p-6 border-amber-400/20">
+                            <h3 class="text-base font-semibold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-300" aria-hidden="true"></i>Limites rígidos em nichos regulamentados</h3>
+                            <ul class="mt-4 space-y-2.5 text-[15px] text-slate-300">
+                                <li class="flex gap-3"><i class="fa-solid fa-xmark text-amber-300 mt-1" aria-hidden="true"></i>Sem diagnóstico, indicação de medicamento ou tratamento</li>
+                                <li class="flex gap-3"><i class="fa-solid fa-xmark text-amber-300 mt-1" aria-hidden="true"></i>Sem parecer jurídico, cálculo vinculante ou estimativa de causa</li>
+                                <li class="flex gap-3"><i class="fa-solid fa-xmark text-amber-300 mt-1" aria-hidden="true"></i>Sem promessa de resultado e sem divulgar preços onde o conselho proíbe</li>
+                                <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Respostas informativas, aprovadas pelo profissional responsável</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <ol class="lg:col-span-7 grid sm:grid-cols-2 gap-5 content-start">
+                        <li class="w-card p-6">
+                            <span class="text-sm font-mono text-cyan-300">01</span>
+                            <h3 class="mt-3 font-semibold text-white">Dúvidas iniciais</h3>
+                            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Horários, documentos, convênios, modalidade de atendimento: respostas objetivas, a qualquer hora.</p>
+                        </li>
+                        <li class="w-card p-6">
+                            <span class="text-sm font-mono text-cyan-300">02</span>
+                            <h3 class="mt-3 font-semibold text-white">Triagem estruturada</h3>
+                            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Serviço desejado, cidade e bairro, urgência, presencial ou online e faixa de projeto, em poucos toques.</p>
+                        </li>
+                        <li class="w-card p-6">
+                            <span class="text-sm font-mono text-cyan-300">03</span>
+                            <h3 class="mt-3 font-semibold text-white">Orientação dentro dos limites</h3>
+                            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Quando a pergunta exige o profissional, o assistente diz isso com clareza e registra a dúvida para a equipe.</p>
+                        </li>
+                        <li class="w-card p-6">
+                            <span class="text-sm font-mono text-cyan-300">04</span>
+                            <h3 class="mt-3 font-semibold text-white">WhatsApp com resumo</h3>
+                            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">O visitante segue para o seu número com a conversa resumida e uma prioridade sugerida para o retorno.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEMONSTRAÇÃO INTERATIVA -->
+        <section id="demo-ia" class="w-section w-divider px-4 sm:px-6" aria-labelledby="demo-ia-title">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">Demonstração</p>
+                    <h2 id="demo-ia-title" class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Teste a triagem como se fosse seu cliente.</h2>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Escolha um cenário, responda às perguntas e tente uma dúvida que a IA não deveria responder. Ao lado, veja a mensagem que chegaria ao WhatsApp.</p>
+                </div>
+
+                <div id="ai-demo" data-default="advocacia" class="mt-10 grid lg:grid-cols-12 gap-5">
+                    <!-- Chat -->
+                    <div class="lg:col-span-7 w-card overflow-hidden flex flex-col">
+                        <div role="tablist" aria-label="Cenários da demonstração" class="ai-tabs flex gap-1 p-2 border-b border-white/5 overflow-x-auto">
+                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="advocacia" aria-selected="true" aria-controls="ai-panel"><i class="fa-solid fa-scale-balanced mr-2 text-xs" aria-hidden="true"></i>Advocacia</button>
+                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="saude" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-tooth mr-2 text-xs" aria-hidden="true"></i>Clínica de saúde</button>
+                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="projetos" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-solar-panel mr-2 text-xs" aria-hidden="true"></i>Energia solar</button>
+                        </div>
+                        <div id="ai-panel" role="tabpanel" class="flex flex-col flex-1">
+                            <div class="px-5 py-4 border-b border-white/5 flex items-start justify-between gap-4">
+                                <div>
+                                    <p id="ai-business" class="text-sm font-medium text-white">Escritório de advocacia (exemplo)</p>
+                                    <p id="ai-rules" class="text-xs text-slate-500 mt-0.5"></p>
+                                </div>
+                                <span id="ai-progress" class="text-xs text-slate-500 whitespace-nowrap mt-0.5"></span>
+                            </div>
+                            <div id="ai-log" role="log" aria-live="polite" aria-label="Conversa com o assistente" class="ai-log h-[22rem] sm:h-[24rem] overflow-y-auto px-4 sm:px-5 py-5 space-y-3"></div>
+                            <div class="px-4 sm:px-5 pt-3 pb-4 border-t border-white/5 space-y-3">
+                                <div id="ai-options" class="flex flex-wrap gap-2"></div>
+                                <form id="ai-form" class="flex gap-2" autocomplete="off">
+                                    <label for="ai-input" class="sr-only">Mensagem para o assistente</label>
+                                    <input id="ai-input" type="text" maxlength="300" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-[15px] text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400" placeholder="Digite aqui…">
+                                    <button type="submit" class="w-btn-primary px-4" aria-label="Enviar mensagem"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                                </form>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs text-slate-500">Experimente perguntar:</span>
+                                    <div id="ai-suggestions" class="flex flex-wrap gap-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo para o WhatsApp -->
+                    <aside class="lg:col-span-5 flex flex-col gap-5">
+                        <div id="ai-summary" tabindex="-1" class="w-card p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>Mensagem que chega à equipe</h3>
+                                <span id="ai-summary-status" class="text-xs font-medium text-slate-500"></span>
+                            </div>
+                            <div class="wa-bubble p-4 text-[14px] leading-relaxed text-slate-200" aria-live="polite">
+                                <div id="ai-summary-list"></div>
+                                <p id="ai-summary-priority" class="hidden mt-3 pt-3 border-t border-white/10 text-cyan-200 text-[13px]"></p>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button id="ai-copy" type="button" class="w-btn-secondary px-4 py-2 text-sm">Copiar resumo</button>
+                                <button id="ai-reset" type="button" class="w-btn-secondary px-4 py-2 text-sm">Recomeçar</button>
+                                <a id="ai-send" href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="w-btn-secondary px-4 py-2 text-sm">Testar envio no WhatsApp</a>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-500 leading-relaxed">“Testar envio” abre o WhatsApp da WiserTech com este resumo marcado como demonstração. No seu site, ele iria para o seu número.</p>
+                        </div>
+
+                        <div class="w-card p-5 sm:p-6">
+                            <p class="text-sm text-slate-300 leading-relaxed">As perguntas, respostas e limites são definidos com você, por nicho. A conversa pode ser ligada a um modelo de IA para responder dúvidas abertas, sempre dentro dessas regras.</p>
+                            <p id="ai-mode" class="mt-3 text-xs text-slate-500"></p>
+                            <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20de%20triagem%20com%20IA%20e%20quero%20algo%20assim%20no%20meu%20site." target="_blank" rel="noopener" class="w-btn-primary mt-5 w-full">
+                                Quero isso no meu site
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARA QUEM -->
+        <section id="nichos" class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">Para quem</p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Negócios de médio e alto ticket, onde cada contato conta.</h2>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Atendimento presencial em Lavras-MG e região, e projetos digitais para qualquer cidade.</p>
+                </div>
+                <div class="mt-12 grid md:grid-cols-2 gap-5">
+                    <article class="w-card p-6 sm:p-8">
+                        <h3 class="text-lg font-semibold text-white">Negócios comerciais</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Foco em qualificar o pedido de orçamento: porte do projeto, região e momento de compra.</p>
+                        <ul class="mt-6 space-y-3 text-[15px] text-slate-200">
+                            <li class="flex gap-3"><i class="fa-solid fa-solar-panel text-slate-400 mt-1 w-4" aria-hidden="true"></i>Energia solar</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-couch text-slate-400 mt-1 w-4" aria-hidden="true"></i>Marcenaria e móveis planejados</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-car text-slate-400 mt-1 w-4" aria-hidden="true"></i>Estética automotiva</li>
+                        </ul>
+                    </article>
+                    <article class="w-card p-6 sm:p-8">
+                        <h3 class="text-lg font-semibold text-white">Profissões regulamentadas</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Foco em clareza e sobriedade: informação útil, sem promessa de resultado e sem captação indevida.</p>
+                        <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-slate-200">
+                            <li>Advocacia <span class="block text-xs text-slate-500">OAB · Provimento nº 205/2021</span></li>
+                            <li>Odontologia <span class="block text-xs text-slate-500">CFO</span></li>
+                            <li>Psicologia <span class="block text-xs text-slate-500">CFP</span></li>
+                            <li>Fisioterapia <span class="block text-xs text-slate-500">COFFITO</span></li>
+                            <li>Contabilidade <span class="block text-xs text-slate-500">CFC</span></li>
+                            <li>Medicina veterinária <span class="block text-xs text-slate-500">CFMV</span></li>
+                        </ul>
+                        <p class="mt-6 text-xs text-slate-500 leading-relaxed">Redigimos considerando as normas de publicidade de cada conselho. A revisão final do conteúdo é sempre do profissional responsável.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESSO -->
+        <section id="processo" class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">Como trabalhamos</p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Do diagnóstico à página no ar, com você aprovando cada etapa.</h2>
+                </div>
+                <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <li class="w-card p-6">
+                        <span class="text-sm font-mono text-cyan-300">Etapa 1</span>
+                        <h3 class="mt-3 font-semibold text-white">Diagnóstico</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Perfil no Google, concorrência local, perguntas que mais chegam e o que trava o fechamento hoje.</p>
+                    </li>
+                    <li class="w-card p-6">
+                        <span class="text-sm font-mono text-cyan-300">Etapa 2</span>
+                        <h3 class="mt-3 font-semibold text-white">Estrutura e texto</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Arquitetura da página, textos e roteiro da triagem, adequados ao seu nicho e ao seu conselho.</p>
+                    </li>
+                    <li class="w-card p-6">
+                        <span class="text-sm font-mono text-cyan-300">Etapa 3</span>
+                        <h3 class="mt-3 font-semibold text-white">Desenvolvimento</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Página leve, pré-atendimento configurado e integrações com WhatsApp, planilha ou CRM.</p>
+                    </li>
+                    <li class="w-card p-6">
+                        <span class="text-sm font-mono text-cyan-300">Etapa 4</span>
+                        <h3 class="mt-3 font-semibold text-white">Publicação e ajustes</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Domínio próprio, publicação e acompanhamento dos primeiros contatos para refinar a página.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!--
+            PROVA SOCIAL — estrutura pronta, oculta até existirem projetos e depoimentos reais.
+            Para publicar: remova o atributo `hidden` da <section> e duplique o <article> modelo.
+            Use apenas projetos e depoimentos autorizados pelos clientes.
+        -->
+        <section id="projetos" class="w-section w-divider px-4 sm:px-6" hidden>
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <p class="w-eyebrow mb-3">Projetos</p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Páginas que já estão trabalhando.</h2>
+                </div>
+                <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <article class="w-card p-6">
+                        <p class="text-xs text-slate-500">NICHO · CIDADE</p>
+                        <h3 class="mt-2 font-semibold text-white">Nome do cliente</h3>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">O que foi entregue e qual problema resolveu.</p>
+                        <blockquote class="mt-4 pt-4 border-t border-white/5 text-[15px] text-slate-300">“Depoimento real e autorizado.”</blockquote>
+                        <a href="#" class="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300">Ver site <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto">
+                <p class="w-eyebrow mb-3">Dúvidas frequentes</p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Antes de conversar</h2>
+                <div class="mt-10 divide-y divide-white/5 border-y border-white/5">
+                    <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">Quanto custa uma landing page?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">Depende do escopo: número de serviços, conteúdo, pré-atendimento com IA e integrações. Depois do diagnóstico, enviamos uma proposta fechada, sem custos escondidos.</p>
+                    </details>
+                    <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">O domínio e o site ficam em nome de quem?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">O domínio é registrado em seu nome. A presença digital é um ativo do seu negócio e deve continuar sob o seu controle.</p>
+                    </details>
+                    <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">A IA pode responder algo errado para meu cliente?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">A triagem segue um roteiro definido com você, e as respostas informativas são aprovadas antes de ir ao ar. Perguntas que exigem o profissional são recusadas com educação e registradas no resumo para a sua equipe.</p>
+                    </details>
+                    <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">Funciona para quem já usa só Instagram e WhatsApp?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">Sim, é o cenário mais comum. A página não substitui suas redes: ela vira o endereço oficial que o Google, os anúncios e o seu perfil apontam, e organiza a entrada no WhatsApp.</p>
+                    </details>
+                    <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">Vocês atendem fora de Lavras?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">Sim. Projetos digitais são conduzidos online para qualquer cidade. Suporte de TI presencial é feito em Lavras-MG e região.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <section class="w-section w-divider px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Conte em dois minutos o que você precisa.</h2>
+                <p class="mt-4 text-lg text-slate-400 leading-relaxed">Respondemos pelo WhatsApp com os próximos passos e, se fizer sentido, agendamos o diagnóstico.</p>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+                    <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20WiserTech%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="w-btn-primary">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>Falar com a WiserTech</span>
+                    </a>
+                    <button type="button" onclick="switchTab('yser')" class="w-btn-secondary">
+                        <i class="fa-solid fa-cube text-emerald-400" aria-hidden="true"></i>
+                        <span>Conhecer o Yser 3D Lab</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -747,243 +919,47 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-white/10 bg-slate-950/80 py-10">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="text-xs text-gray-400">
-                &copy; WiserTech & Yser 3D Lab - Consultoria em TI, Manufatura Aditiva 3D & Conectividade.
+    <footer class="border-t border-white/10 bg-slate-950/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            <div class="lg:col-span-2 max-w-sm">
+                <p class="font-extrabold text-white tracking-tight">WISER<span class="text-cyan-400">TECH</span></p>
+                <p class="mt-3 text-slate-400 leading-relaxed">Landing pages, pré-atendimento com IA, automações e suporte de TI. Lavras-MG e atendimento digital em todo o Brasil.</p>
+                <a href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-slate-200 hover:text-white">
+                    <i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>(31) 97509-5497
+                </a>
+            </div>
+            <nav aria-label="WiserTech">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">WiserTech</p>
+                <ul class="mt-3 space-y-2 text-slate-400">
+                    <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
+                    <li><a href="#demo-ia" class="hover:text-white">Demonstração de IA</a></li>
+                    <li><a href="#processo" class="hover:text-white">Como trabalhamos</a></li>
+                    <li><a href="#faq" class="hover:text-white">Dúvidas frequentes</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Yser 3D Lab">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Yser 3D Lab</p>
+                <ul class="mt-3 space-y-2 text-slate-400">
+                    <li><a href="#yser-catalog" class="hover:text-white">Impressão 3D</a></li>
+                    <li><a href="#simulator-section" class="hover:text-white">Cartão NFC + QR Code</a></li>
+                    <li><a href="https://linktome.com.br" target="_blank" rel="noopener" class="hover:text-white">Link to Me</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="border-t border-white/5">
+            <p class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-500">
+                &copy; <span id="footer-year">2026</span> WiserTech & Yser 3D Lab · Sites, IA, Consultoria em TI, Manufatura Aditiva 3D & Conectividade.
             </p>
         </div>
     </footer>
 
-    <!-- INTERACTIVE SCRIPT LOGIC -->
-    <script>
-        let currentTheme = 'emerald';
-        let currentCardFormat = 'large'; // 'large' (120x80) or 'standard' (85x54)
-        let isCardFlipped = false;
-
-        function switchTab(tab) {
-            const viewWiser = document.getElementById('view-wiser');
-            const viewYser = document.getElementById('view-yser');
-            const navWiser = document.getElementById('nav-wiser');
-            const navYser = document.getElementById('nav-yser');
-
-            if (tab === 'wiser') {
-                viewWiser.classList.remove('hidden');
-                viewYser.classList.add('hidden');
-
-                navWiser.className = "px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 bg-cyan-500/20 text-cyan-300 font-semibold shadow-sm";
-                navYser.className = "px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 text-gray-400 hover:text-white";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                viewWiser.classList.add('hidden');
-                viewYser.classList.remove('hidden');
-
-                navYser.className = "px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 bg-emerald-500/20 text-emerald-300 font-semibold shadow-sm";
-                navWiser.className = "px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 text-gray-400 hover:text-white";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-            menu.classList.toggle('flex');
-        }
-
-        function setCardFormat(format) {
-            currentCardFormat = format;
-            const btnLarge = document.getElementById('btn-size-large');
-            const btnStandard = document.getElementById('btn-size-standard');
-            const btnFlip = document.getElementById('btn-flip-card');
-            const frontQrWrapper = document.getElementById('front-qr-wrapper');
-            const formatLabel = document.getElementById('card-format-label');
-            const formatExp = document.getElementById('format-explanation');
-            const card3d = document.getElementById('card-3d-element');
-
-            // Reset flip state
-            isCardFlipped = false;
-            if (card3d) card3d.classList.remove('rotate-y-180');
-            const flipBtnText = document.getElementById('flip-btn-text');
-            if (flipBtnText) flipBtnText.innerText = "Virar para o Verso";
-
-            if (format === 'large') {
-                if (btnLarge) btnLarge.className = "p-2.5 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 text-left transition";
-                if (btnStandard) btnStandard.className = "p-2.5 rounded-xl bg-slate-900 border border-white/10 text-left transition hover:border-white/30";
-                
-                if (card3d) {
-                    card3d.className = "card-ratio-large transition-all duration-500 transform-style-3d relative";
-                }
-
-                if (btnFlip) {
-                    btnFlip.classList.add('hidden');
-                    btnFlip.classList.remove('inline-flex');
-                }
-                if (frontQrWrapper) frontQrWrapper.classList.remove('hidden');
-
-                if (formatLabel) formatLabel.innerText = "FORMATO GRANDE (120x80mm)";
-                if (formatExp) formatExp.innerHTML = "Exibindo formato <strong>120mm x 80mm</strong> (QR Code 60x60mm na Metade Frontal).";
-            } else {
-                if (btnStandard) btnStandard.className = "p-2.5 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 text-left transition";
-                if (btnLarge) btnLarge.className = "p-2.5 rounded-xl bg-slate-900 border border-white/10 text-left transition hover:border-white/30";
-                
-                if (card3d) {
-                    card3d.className = "card-ratio-standard transition-all duration-500 transform-style-3d relative";
-                }
-
-                if (btnFlip) {
-                    btnFlip.classList.remove('hidden');
-                    btnFlip.classList.add('inline-flex');
-                }
-                if (frontQrWrapper) frontQrWrapper.classList.add('hidden');
-
-                if (formatLabel) formatLabel.innerText = "FORMATO CONVENCIONAL (85x54mm)";
-                if (formatExp) formatExp.innerHTML = "Exibindo formato <strong>85mm x 54mm</strong> (QR Code 50x50mm no Verso). Use o botão acima para virar.";
-            }
-
-            updateLinkToMe();
-        }
-
-        function toggleCardFlip() {
-            const card3d = document.getElementById('card-3d-element');
-            const flipBtnText = document.getElementById('flip-btn-text');
-            
-            isCardFlipped = !isCardFlipped;
-            if (isCardFlipped) {
-                if (card3d) card3d.classList.add('rotate-y-180');
-                if (flipBtnText) flipBtnText.innerText = "Virar para a Frente";
-            } else {
-                if (card3d) card3d.classList.remove('rotate-y-180');
-                if (flipBtnText) flipBtnText.innerText = "Virar para o Verso";
-            }
-        }
-
-        function setTheme(theme) {
-            currentTheme = theme;
-            const phoneAvatar = document.getElementById('phone-avatar');
-            const phoneRole = document.getElementById('phone-role');
-
-            if (phoneAvatar && phoneRole) {
-                if (theme === 'emerald') {
-                    phoneAvatar.className = "w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 mx-auto flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg mb-3";
-                    phoneRole.className = "text-xs text-emerald-400 mb-2";
-                } else if (theme === 'cyan') {
-                    phoneAvatar.className = "w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-500 mx-auto flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg mb-3";
-                    phoneRole.className = "text-xs text-cyan-400 mb-2";
-                } else if (theme === 'dark') {
-                    phoneAvatar.className = "w-16 h-16 rounded-full bg-slate-800 border border-white/20 mx-auto flex items-center justify-center font-bold text-white text-xl shadow-lg mb-3";
-                    phoneRole.className = "text-xs text-gray-400 mb-2";
-                }
-            }
-            updateLinkToMe();
-        }
-
-        function updateLinkToMe() {
-            const nameInput = document.getElementById('sim-name');
-            const roleInput = document.getElementById('sim-role');
-            const bioInput = document.getElementById('sim-bio');
-
-            const name = nameInput ? nameInput.value : "WiserTech Soluções";
-            const role = roleInput ? roleInput.value : "Consultoria em TI & 3D";
-            const bio = bioInput ? bioInput.value : "Conecte-se conosco e solicite orçamentos para TI e manufatura 3D.";
-
-            // Update physical card text
-            const cardName = document.getElementById('card-preview-name');
-            const cardRole = document.getElementById('card-preview-role');
-            if (cardName) cardName.innerText = name;
-            if (cardRole) cardRole.innerText = role;
-
-            // Update phone screen text
-            const phoneName = document.getElementById('phone-name');
-            const phoneRole = document.getElementById('phone-role');
-            const phoneBio = document.getElementById('phone-bio');
-            const phoneAvatar = document.getElementById('phone-avatar');
-
-            if (phoneName) phoneName.innerText = name;
-            if (phoneRole) phoneRole.innerText = role;
-            if (phoneBio) phoneBio.innerText = bio;
-
-            // Generate initials
-            if (phoneAvatar) {
-                const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                phoneAvatar.innerText = initials || "WT";
-            }
-
-            // Links rendering
-            const linksContainer = document.getElementById('phone-links-container');
-            if (linksContainer) {
-                linksContainer.innerHTML = '';
-
-                const link1Title = document.getElementById('link1-title');
-                const link1Url = document.getElementById('link1-url');
-                const link2Title = document.getElementById('link2-title');
-                const link2Url = document.getElementById('link2-url');
-                const link3Title = document.getElementById('link3-title');
-                const link3Url = document.getElementById('link3-url');
-
-                const linkData = [
-                    { title: link1Title ? link1Title.value : '', url: link1Url ? link1Url.value : '' },
-                    { title: link2Title ? link2Title.value : '', url: link2Url ? link2Url.value : '' },
-                    { title: link3Title ? link3Title.value : '', url: link3Url ? link3Url.value : '' }
-                ];
-
-                let buttonThemeClass = "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20";
-                if (currentTheme === 'cyan') buttonThemeClass = "bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20";
-                if (currentTheme === 'dark') buttonThemeClass = "bg-slate-800 border-white/10 text-gray-200 hover:bg-slate-700";
-
-                linkData.forEach(item => {
-                    if (item.title) {
-                        const a = document.createElement('a');
-                        a.href = item.url || '#';
-                        a.target = "_blank";
-                        a.className = `w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-between transition ${buttonThemeClass}`;
-                        a.innerHTML = `
-                            <span class="truncate">${item.title}</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        `;
-                        linksContainer.appendChild(a);
-                    }
-                });
-
-                // Live QR Code Generation for Front (60x60 ratio) and Back (50x50 max ratio)
-                const qrFrontContainer = document.getElementById('card-qrcode-front');
-                const qrBackContainer = document.getElementById('card-qrcode-back');
-                
-                if (qrFrontContainer) qrFrontContainer.innerHTML = '';
-                if (qrBackContainer) qrBackContainer.innerHTML = '';
-                
-                const qrTargetUrl = (linkData[0] && linkData[0].url) ? linkData[0].url : 'https://www.wisertech.com.br';
-                
-                if (window.QRCode) {
-                    // Front QR Code - ~60mm proportion (rendered high resolution)
-                    if (qrFrontContainer && currentCardFormat === 'large') {
-                        new QRCode(qrFrontContainer, {
-                            text: qrTargetUrl,
-                            width: 100,
-                            height: 100,
-                            colorDark: "#080c14",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.M
-                        });
-                    }
-
-                    // Back QR Code - ~50mm proportion (max space on conventional card back)
-                    if (qrBackContainer) {
-                        new QRCode(qrBackContainer, {
-                            text: qrTargetUrl,
-                            width: 110,
-                            height: 110,
-                            colorDark: "#080c14",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
-                        });
-                    }
-                }
-            }
-        }
-
-        window.onload = function() {
-            updateLinkToMe();
-        }
-    </script>
+    <!-- Scripts (defer: não bloqueiam a renderização e rodam na ordem abaixo) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/yser-simulator.js" defer></script>
+    <script src="assets/js/ai-triage/config.js" defer></script>
+    <script src="assets/js/ai-triage/scenarios.js" defer></script>
+    <script src="assets/js/ai-triage/providers.js" defer></script>
+    <script src="assets/js/ai-triage/widget.js" defer></script>
 </body>
 </html>
