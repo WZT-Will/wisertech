@@ -76,7 +76,6 @@
                 <button id="nav-yser" type="button" aria-pressed="false" onclick="switchTab('yser')" class="px-5 py-2 rounded-full transition-all duration-300 flex items-center space-x-2 text-gray-400 hover:text-white">
                     <i class="fa-solid fa-cube text-xs text-emerald-400" aria-hidden="true"></i>
                     <span>Yser 3D Lab</span>
-                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">Impressão & NFC</span>
                 </button>
             </div>
 
@@ -102,9 +101,10 @@
             </button>
             <div class="grid grid-cols-2 gap-2 px-1 text-sm">
                 <a href="#servicos" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Serviços</a>
-                <a href="#demo-ia" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Demo de IA</a>
+                <a href="#diagnostico" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Montar proposta</a>
+                <a href="#demo-ia" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Testar a IA</a>
                 <a href="#processo" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Como funciona</a>
-                <a href="#faq" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Dúvidas</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg text-gray-300 hover:bg-white/5">Dúvidas frequentes</a>
             </div>
             <button type="button" onclick="switchTab('yser'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800/80 text-emerald-400 font-semibold flex items-center space-x-3">
                 <i class="fa-solid fa-cube" aria-hidden="true"></i>
@@ -129,23 +129,23 @@
                         Transforme quem te encontra no Google em contato qualificado.
                     </h1>
                     <p class="mt-6 text-lg text-slate-300 leading-relaxed max-w-xl">
-                        Seu negócio já é bem avaliado. A WiserTech cria a página que sustenta essa reputação: rápida no celular, pensada para a busca local e com pré-atendimento por IA que entrega cada contato ao WhatsApp já organizado.
+                        Negócios bem avaliados perdem autoridade e contatos quando dependem só de redes sociais, página de links ou atendimento manual no WhatsApp. A WiserTech cria a landing page que sustenta a sua reputação: rápida no celular, estruturada para a busca local e com triagem por IA antes do WhatsApp.
                     </p>
                     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-                        <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="w-btn-primary">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                            <span>Conversar sobre meu projeto</span>
-                        </a>
-                        <a href="#demo-ia" class="w-btn-secondary">
-                            <span>Testar a triagem com IA</span>
+                        <a href="#diagnostico" class="w-btn-primary">
+                            <span>Montar minha proposta</span>
                             <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="w-btn-secondary">
+                            <i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>
+                            <span>Falar direto no WhatsApp</span>
                         </a>
                     </div>
                     <ul class="mt-10 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-slate-300 max-w-xl">
                         <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Domínio e conteúdo registrados em seu nome</li>
-                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Feita primeiro para o celular</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Leve no 4G, feita primeiro para o celular</li>
                         <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Textos adequados ao seu conselho de classe</li>
-                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Menos perguntas repetidas na recepção</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Contato chega ao WhatsApp com contexto</li>
                     </ul>
                 </div>
 
@@ -154,7 +154,7 @@
                     <figure class="w-card p-5 sm:p-6 max-w-md mx-auto lg:ml-auto">
                         <figcaption class="flex items-center justify-between mb-4">
                             <span class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>Contato recebido</span>
-                            <span class="text-xs text-slate-500">Exemplo ilustrativo</span>
+                            <span class="text-xs text-slate-400">Exemplo ilustrativo</span>
                         </figcaption>
                         <div class="wa-bubble p-4 text-[14px] leading-relaxed text-slate-200">
                             <p class="mb-2">Olá! Vim pelo site e fiz o pré-atendimento.</p>
@@ -178,7 +178,7 @@
                 <div class="max-w-2xl">
                     <p class="w-eyebrow mb-3">O problema</p>
                     <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Boa reputação no Google não garante que o cliente chegue até você.</h2>
-                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Quem pesquisa compara em segundos. Se a próxima tela não transmite autoridade nem responde o básico, o contato vai para o concorrente ou chega sem contexto.</p>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Quem pesquisa compara três ou quatro opções em poucos segundos. Se a próxima tela não transmite autoridade nem responde o básico, o contato vai para o concorrente ou chega ao WhatsApp sem contexto.</p>
                 </div>
                 <div class="mt-12 grid md:grid-cols-3 gap-5">
                     <article class="w-card p-6 sm:p-7">
@@ -235,8 +235,8 @@
                             </li>
                         </ul>
                         <div class="mt-auto pt-8">
-                            <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Quero%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-cyan-300 font-medium hover:text-cyan-200">
-                                Pedir um diagnóstico da minha presença online <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            <a href="#diagnostico" class="inline-flex items-center gap-2 text-cyan-300 font-medium hover:text-cyan-200">
+                                Montar a proposta para o meu nicho <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                             </a>
                         </div>
                     </article>
@@ -244,7 +244,7 @@
                     <article class="w-card p-6 sm:p-7">
                         <span class="w-icon" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
                         <h3 class="mt-5 text-lg font-semibold text-white">Pré-atendimento com IA</h3>
-                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Assistente na própria página que tira dúvidas iniciais, faz a triagem e encaminha ao WhatsApp com um resumo pronto para a equipe.</p>
+                        <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Assistente na própria página que tira dúvidas iniciais, filtra curiosos e encaminha ao WhatsApp um resumo pronto para a equipe.</p>
                         <a href="#ia" class="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200">Entender o fluxo <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
                     </article>
 
@@ -293,6 +293,7 @@
                                 <li class="flex gap-3"><i class="fa-solid fa-check w-check mt-1" aria-hidden="true"></i>Respostas informativas, aprovadas pelo profissional responsável</li>
                             </ul>
                         </div>
+                        <a href="#demo-ia" class="mt-6 inline-flex items-center gap-2 text-cyan-300 font-medium hover:text-cyan-200">Testar a triagem como cliente <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
                     </div>
 
                     <ol class="lg:col-span-7 grid sm:grid-cols-2 gap-5 content-start">
@@ -321,74 +322,150 @@
             </div>
         </section>
 
-        <!-- DEMONSTRAÇÃO INTERATIVA -->
-        <section id="demo-ia" class="w-section w-divider px-4 sm:px-6" aria-labelledby="demo-ia-title">
+        <!-- DIAGNÓSTICO: configurador por nicho + assistente de IA (um único bloco) -->
+        <section id="diagnostico" class="w-section w-divider px-4 sm:px-6" aria-labelledby="diagnostico-title">
+            <span id="demo-ia" aria-hidden="true"></span><!-- âncora antiga: abre a aba da IA -->
             <div class="max-w-6xl mx-auto">
                 <div class="max-w-2xl">
-                    <p class="w-eyebrow mb-3">Demonstração</p>
-                    <h2 id="demo-ia-title" class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Teste a triagem como se fosse seu cliente.</h2>
-                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Escolha um cenário, responda às perguntas e tente uma dúvida que a IA não deveria responder. Ao lado, veja a mensagem que chegaria ao WhatsApp.</p>
+                    <p class="w-eyebrow mb-3">Diagnóstico em 1 minuto</p>
+                    <h2 id="diagnostico-title" class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Monte a proposta do seu negócio ou teste a IA na prática.</h2>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Quatro respostas rápidas geram um escopo recomendado para o seu nicho, que você envia ao WhatsApp da WiserTech. Na outra aba, tire dúvidas ou veja como a triagem atende o seu cliente.</p>
                 </div>
 
-                <div id="ai-demo" data-default="advocacia" class="mt-10 grid lg:grid-cols-12 gap-5">
-                    <!-- Chat -->
-                    <div class="lg:col-span-7 w-card overflow-hidden flex flex-col">
-                        <div role="tablist" aria-label="Cenários da demonstração" class="ai-tabs flex gap-1 p-2 border-b border-white/5 overflow-x-auto">
-                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="advocacia" aria-selected="true" aria-controls="ai-panel"><i class="fa-solid fa-scale-balanced mr-2 text-xs" aria-hidden="true"></i>Advocacia</button>
-                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="saude" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-tooth mr-2 text-xs" aria-hidden="true"></i>Clínica de saúde</button>
-                            <button type="button" role="tab" class="ai-tab shrink-0 px-4 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="projetos" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-solar-panel mr-2 text-xs" aria-hidden="true"></i>Energia solar</button>
-                        </div>
-                        <div id="ai-panel" role="tabpanel" class="flex flex-col flex-1">
-                            <div class="px-5 py-4 border-b border-white/5 flex items-start justify-between gap-4">
-                                <div>
-                                    <p id="ai-business" class="text-sm font-medium text-white">Escritório de advocacia (exemplo)</p>
-                                    <p id="ai-rules" class="text-xs text-slate-500 mt-0.5"></p>
-                                </div>
-                                <span id="ai-progress" class="text-xs text-slate-500 whitespace-nowrap mt-0.5"></span>
-                            </div>
-                            <div id="ai-log" role="log" aria-live="polite" aria-label="Conversa com o assistente" class="ai-log h-[22rem] sm:h-[24rem] overflow-y-auto px-4 sm:px-5 py-5 space-y-3"></div>
-                            <div class="px-4 sm:px-5 pt-3 pb-4 border-t border-white/5 space-y-3">
-                                <div id="ai-options" class="flex flex-wrap gap-2"></div>
-                                <form id="ai-form" class="flex gap-2" autocomplete="off">
-                                    <label for="ai-input" class="sr-only">Mensagem para o assistente</label>
-                                    <input id="ai-input" type="text" maxlength="300" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-[15px] text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400" placeholder="Digite aqui…">
-                                    <button type="submit" class="w-btn-primary px-4" aria-label="Enviar mensagem"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-                                </form>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs text-slate-500">Experimente perguntar:</span>
-                                    <div id="ai-suggestions" class="flex flex-wrap gap-2"></div>
-                                </div>
-                            </div>
-                        </div>
+                <div id="wiser-hub" class="mt-10 w-card overflow-hidden">
+                    <div role="tablist" aria-label="Modo do diagnóstico" class="flex gap-1 p-2 border-b border-white/5">
+                        <button type="button" role="tab" id="hub-tab-proposta" class="hub-tab" data-mode="proposta" aria-selected="true" aria-controls="hub-panel-proposta">
+                            <i class="fa-solid fa-list-check text-sm hidden sm:inline-block" aria-hidden="true"></i><span>Montar proposta<span class="hidden sm:inline"> por nicho</span></span>
+                        </button>
+                        <button type="button" role="tab" id="hub-tab-ia" class="hub-tab" data-mode="ia" aria-selected="false" aria-controls="hub-panel-ia" tabindex="-1">
+                            <i class="fa-regular fa-comments text-sm hidden sm:inline-block" aria-hidden="true"></i><span><span class="sm:hidden">Testar IA</span><span class="hidden sm:inline">Tirar dúvidas ou testar IA</span></span>
+                        </button>
                     </div>
 
-                    <!-- Resumo para o WhatsApp -->
-                    <aside class="lg:col-span-5 flex flex-col gap-5">
-                        <div id="ai-summary" tabindex="-1" class="w-card p-5 sm:p-6">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>Mensagem que chega à equipe</h3>
-                                <span id="ai-summary-status" class="text-xs font-medium text-slate-500"></span>
+                    <!-- Modo 1: configurador -->
+                    <div id="hub-panel-proposta" role="tabpanel" aria-labelledby="hub-tab-proposta" class="grid grid-cols-1 lg:grid-cols-12">
+                        <div id="cfg" class="min-w-0 lg:col-span-7 p-5 sm:p-8 lg:border-r border-white/5">
+                            <div class="flex items-center justify-between gap-4 min-h-[1.75rem]">
+                                <p id="cfg-step-label" class="text-sm text-slate-400 truncate min-w-0" aria-live="polite">Passo 1 de 4</p>
+                                <button id="cfg-back" type="button" class="shrink-0 text-sm text-slate-300 hover:text-white inline-flex items-center gap-2" hidden>
+                                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>Voltar
+                                </button>
                             </div>
-                            <div class="wa-bubble p-4 text-[14px] leading-relaxed text-slate-200" aria-live="polite">
-                                <div id="ai-summary-list"></div>
-                                <p id="ai-summary-priority" class="hidden mt-3 pt-3 border-t border-white/10 text-cyan-200 text-[13px]"></p>
+                            <div class="cfg-progress mt-3" aria-hidden="true"><span id="cfg-progress-bar"></span></div>
+                            <div id="cfg-steps" class="mt-8">
+                                <noscript><p class="text-slate-300">Para montar a proposta, ative o JavaScript ou fale direto pelo WhatsApp (31) 97509-5497.</p></noscript>
                             </div>
-                            <div class="mt-4 flex flex-wrap gap-2">
-                                <button id="ai-copy" type="button" class="w-btn-secondary px-4 py-2 text-sm">Copiar resumo</button>
-                                <button id="ai-reset" type="button" class="w-btn-secondary px-4 py-2 text-sm">Recomeçar</button>
-                                <a id="ai-send" href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="w-btn-secondary px-4 py-2 text-sm">Testar envio no WhatsApp</a>
-                            </div>
-                            <p class="mt-3 text-xs text-slate-500 leading-relaxed">“Testar envio” abre o WhatsApp da WiserTech com este resumo marcado como demonstração. No seu site, ele iria para o seu número.</p>
                         </div>
 
-                        <div class="w-card p-5 sm:p-6">
-                            <p class="text-sm text-slate-300 leading-relaxed">As perguntas, respostas e limites são definidos com você, por nicho. A conversa pode ser ligada a um modelo de IA para responder dúvidas abertas, sempre dentro dessas regras.</p>
-                            <p id="ai-mode" class="mt-3 text-xs text-slate-500"></p>
-                            <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20de%20triagem%20com%20IA%20e%20quero%20algo%20assim%20no%20meu%20site." target="_blank" rel="noopener" class="w-btn-primary mt-5 w-full">
-                                Quero isso no meu site
-                            </a>
+                        <aside id="cfg-result" class="min-w-0 lg:col-span-5 p-5 sm:p-8 border-t lg:border-t-0 border-white/5 bg-white/[0.015] flex flex-col" aria-labelledby="cfg-result-title">
+                            <div class="flex items-center justify-between gap-4">
+                                <h3 id="cfg-result-title" class="text-sm font-medium text-white">Escopo recomendado</h3>
+                                <span id="cfg-status" class="text-xs font-medium text-slate-400">Em montagem</span>
+                            </div>
+                            <p id="cfg-title" class="mt-4 text-xl font-semibold tracking-tight text-slate-400" aria-live="polite">Escolha o segmento para começar</p>
+                            <div class="mt-4" hidden>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ponto de partida</p>
+                                <p id="cfg-start" class="mt-1.5 text-[15px] text-slate-300 leading-relaxed"></p>
+                            </div>
+                            <p class="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">Entregáveis</p>
+                            <ul id="cfg-list" class="mt-3 space-y-2.5 text-[15px] text-slate-300 leading-relaxed"></ul>
+                            <div id="cfg-compliance" class="mt-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4" hidden>
+                                <p class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-300" aria-hidden="true"></i>Conformidade com o conselho</p>
+                                <p id="cfg-compliance-text" class="mt-1.5 text-sm text-slate-300 leading-relaxed"></p>
+                            </div>
+                            <p class="mt-6 text-xs text-slate-400 leading-relaxed">Prazo e investimento são confirmados depois de uma conversa de diagnóstico. A revisão final dos textos é sempre sua.</p>
+
+                            <div class="mt-auto pt-6">
+                                <a id="cfg-send" role="button" target="_blank" rel="noopener" class="w-btn-primary w-full is-disabled" aria-disabled="true">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                    <span>Enviar diagnóstico para o WhatsApp</span>
+                                </a>
+                                <p id="cfg-send-hint" class="mt-3 text-xs text-slate-400 text-center">Disponível ao concluir os passos.</p>
+                                <button id="cfg-email-toggle" type="button" class="mt-4 w-full text-sm text-slate-300 hover:text-white underline underline-offset-4 decoration-white/30" aria-expanded="false" aria-controls="cfg-email-form" hidden>
+                                    Prefere receber o resumo por e-mail?
+                                </button>
+                                <form id="cfg-email-form" class="mt-4" novalidate hidden>
+                                    <label for="cfg-email" class="block text-sm font-medium text-slate-200">Seu e-mail</label>
+                                    <div class="mt-2 flex gap-2">
+                                        <input id="cfg-email" type="email" required maxlength="120" autocomplete="email" inputmode="email" class="cfg-input flex-1 min-w-0" placeholder="voce@empresa.com.br">
+                                        <button type="submit" class="w-btn-secondary px-4 py-2 text-sm">Enviar</button>
+                                    </div>
+                                    <!-- honeypot contra robôs: fica invisível para pessoas -->
+                                    <div class="sr-only" aria-hidden="true">
+                                        <label for="cfg-email-website">Não preencha</label>
+                                        <input id="cfg-email-website" type="text" tabindex="-1" autocomplete="off">
+                                    </div>
+                                    <p id="cfg-email-status" class="text-sm mt-3 text-slate-300" role="status"></p>
+                                </form>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- Modo 2: assistente de IA (dúvidas + cenários de triagem) -->
+                    <div id="hub-panel-ia" role="tabpanel" aria-labelledby="hub-tab-ia" hidden>
+                        <div id="ai-demo" data-default="wisertech" class="grid grid-cols-1 lg:grid-cols-12">
+                            <div class="min-w-0 lg:col-span-7 flex flex-col lg:border-r border-white/5">
+                                <div class="px-4 sm:px-5 pt-4">
+                                    <p class="text-xs text-slate-400 mb-2">Escolha: tirar dúvidas ou ver a triagem de um nicho</p>
+                                </div>
+                                <div role="tablist" aria-label="Assunto do assistente" class="ai-tabs flex gap-1 px-2 sm:px-3 pb-2 border-b border-white/5 overflow-x-auto">
+                                    <button type="button" role="tab" class="ai-tab shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="wisertech" aria-selected="true" aria-controls="ai-panel"><i class="fa-solid fa-circle-question mr-2 text-xs" aria-hidden="true"></i>Dúvidas sobre a WiserTech</button>
+                                    <button type="button" role="tab" class="ai-tab shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="advocacia" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-scale-balanced mr-2 text-xs" aria-hidden="true"></i>Escritório de advocacia</button>
+                                    <button type="button" role="tab" class="ai-tab shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="saude" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-tooth mr-2 text-xs" aria-hidden="true"></i>Clínica odontológica</button>
+                                    <button type="button" role="tab" class="ai-tab shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="marcenaria" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-couch mr-2 text-xs" aria-hidden="true"></i>Marcenaria de planejados</button>
+                                    <button type="button" role="tab" class="ai-tab shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-sm text-slate-400 hover:text-white" data-scenario="projetos" aria-selected="false" aria-controls="ai-panel" tabindex="-1"><i class="fa-solid fa-solar-panel mr-2 text-xs" aria-hidden="true"></i>Energia solar</button>
+                                </div>
+                                <div id="ai-panel" role="tabpanel" class="flex flex-col flex-1">
+                                    <div class="px-5 py-4 border-b border-white/5 flex items-start justify-between gap-4">
+                                        <div>
+                                            <p id="ai-business" class="text-sm font-medium text-white">Assistente da WiserTech</p>
+                                            <p id="ai-rules" class="text-xs text-slate-400 mt-0.5"></p>
+                                        </div>
+                                        <span id="ai-progress" class="text-xs text-slate-400 whitespace-nowrap mt-0.5"></span>
+                                    </div>
+                                    <div id="ai-log" role="log" aria-live="polite" aria-label="Conversa com o assistente" class="ai-log h-[20rem] sm:h-[24rem] overflow-y-auto px-4 sm:px-5 py-5 space-y-3"></div>
+                                    <div class="px-4 sm:px-5 pt-3 pb-4 border-t border-white/5 space-y-3">
+                                        <div id="ai-options" class="flex flex-wrap gap-2"></div>
+                                        <form id="ai-form" class="flex gap-2" autocomplete="off">
+                                            <label for="ai-input" class="sr-only">Mensagem para o assistente</label>
+                                            <input id="ai-input" type="text" maxlength="300" class="cfg-input flex-1 min-w-0" placeholder="Digite aqui…">
+                                            <button type="submit" class="w-btn-primary px-4" aria-label="Enviar mensagem"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                                        </form>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-xs text-slate-400">Experimente perguntar:</span>
+                                            <div id="ai-suggestions" class="flex flex-wrap gap-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resumo para o WhatsApp -->
+                            <aside class="min-w-0 lg:col-span-5 p-5 sm:p-8 border-t lg:border-t-0 border-white/5 bg-white/[0.015] flex flex-col gap-6">
+                                <div id="ai-summary" tabindex="-1">
+                                    <div class="flex items-center justify-between gap-4 mb-4">
+                                        <h3 id="ai-summary-title" class="text-sm font-medium text-white flex items-center gap-2">Mensagem que chega à equipe</h3>
+                                        <span id="ai-summary-status" class="text-xs font-medium text-slate-400"></span>
+                                    </div>
+                                    <div class="wa-bubble p-4 text-[14px] leading-relaxed text-slate-200" aria-live="polite">
+                                        <div id="ai-summary-list"></div>
+                                        <p id="ai-summary-priority" class="hidden mt-3 pt-3 border-t border-white/10 text-cyan-200 text-[13px]"></p>
+                                    </div>
+                                    <div class="mt-4 flex flex-wrap gap-2">
+                                        <a id="ai-send" href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="w-btn-secondary px-4 py-2 text-sm"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i><span>Continuar no WhatsApp</span></a>
+                                        <button id="ai-copy" type="button" class="w-btn-secondary px-4 py-2 text-sm">Copiar resumo</button>
+                                        <button id="ai-reset" type="button" class="w-btn-secondary px-4 py-2 text-sm">Recomeçar</button>
+                                    </div>
+                                    <p id="ai-send-note" class="mt-3 text-xs text-slate-400 leading-relaxed"></p>
+                                </div>
+
+                                <div class="rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4">
+                                    <p class="text-sm font-medium text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-300" aria-hidden="true"></i>Limites em nichos regulamentados</p>
+                                    <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">Respostas apenas informativas: sem parecer jurídico, diagnóstico clínico, indicação de medicamento ou promessa de resultado. Quando a pergunta exige o profissional, a IA diz isso e registra a dúvida no resumo.</p>
+                                    <p id="ai-mode" class="mt-3 text-xs text-slate-400"></p>
+                                </div>
+                            </aside>
                         </div>
-                    </aside>
+                    </div>
                 </div>
             </div>
         </section>
@@ -399,7 +476,7 @@
                 <div class="max-w-2xl">
                     <p class="w-eyebrow mb-3">Para quem</p>
                     <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Negócios de médio e alto ticket, onde cada contato conta.</h2>
-                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Atendimento presencial em Lavras-MG e região, e projetos digitais para qualquer cidade.</p>
+                    <p class="mt-4 text-lg text-slate-400 leading-relaxed">Atendimento presencial em Lavras-MG e região, e projetos digitais conduzidos online para qualquer cidade.</p>
                 </div>
                 <div class="mt-12 grid md:grid-cols-2 gap-5">
                     <article class="w-card p-6 sm:p-8">
@@ -415,16 +492,17 @@
                         <h3 class="text-lg font-semibold text-white">Profissões regulamentadas</h3>
                         <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Foco em clareza e sobriedade: informação útil, sem promessa de resultado e sem captação indevida.</p>
                         <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-slate-200">
-                            <li>Advocacia <span class="block text-xs text-slate-500">OAB · Provimento nº 205/2021</span></li>
-                            <li>Odontologia <span class="block text-xs text-slate-500">CFO</span></li>
-                            <li>Psicologia <span class="block text-xs text-slate-500">CFP</span></li>
-                            <li>Fisioterapia <span class="block text-xs text-slate-500">COFFITO</span></li>
-                            <li>Contabilidade <span class="block text-xs text-slate-500">CFC</span></li>
-                            <li>Medicina veterinária <span class="block text-xs text-slate-500">CFMV</span></li>
+                            <li>Advocacia <span class="block text-xs text-slate-400">OAB · Provimento nº 205/2021</span></li>
+                            <li>Odontologia <span class="block text-xs text-slate-400">CFO</span></li>
+                            <li>Psicologia <span class="block text-xs text-slate-400">CFP</span></li>
+                            <li>Fisioterapia <span class="block text-xs text-slate-400">COFFITO</span></li>
+                            <li>Contabilidade <span class="block text-xs text-slate-400">CFC</span></li>
+                            <li>Medicina veterinária <span class="block text-xs text-slate-400">CFMV</span></li>
                         </ul>
-                        <p class="mt-6 text-xs text-slate-500 leading-relaxed">Redigimos considerando as normas de publicidade de cada conselho. A revisão final do conteúdo é sempre do profissional responsável.</p>
+                        <p class="mt-6 text-xs text-slate-400 leading-relaxed">Redigimos considerando as normas de publicidade de cada conselho. A revisão final do conteúdo é sempre do profissional responsável.</p>
                     </article>
                 </div>
+                <a href="#diagnostico" class="mt-8 inline-flex items-center gap-2 text-cyan-300 font-medium hover:text-cyan-200">Ver o escopo recomendado para o meu nicho <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
         </section>
 
@@ -473,7 +551,7 @@
                 </div>
                 <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <article class="w-card p-6">
-                        <p class="text-xs text-slate-500">NICHO · CIDADE</p>
+                        <p class="text-xs text-slate-400">NICHO · CIDADE</p>
                         <h3 class="mt-2 font-semibold text-white">Nome do cliente</h3>
                         <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">O que foi entregue e qual problema resolveu.</p>
                         <blockquote class="mt-4 pt-4 border-t border-white/5 text-[15px] text-slate-300">“Depoimento real e autorizado.”</blockquote>
@@ -506,6 +584,10 @@
                         <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">Sim, é o cenário mais comum. A página não substitui suas redes: ela vira o endereço oficial que o Google, os anúncios e o seu perfil apontam, e organiza a entrada no WhatsApp.</p>
                     </details>
                     <details class="w-faq py-5">
+                        <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">Quanto tempo leva para a página ficar no ar?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
+                        <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">O prazo é fechado na proposta, conforme o escopo. O que mais influencia é a aprovação dos textos: por isso o roteiro de cada etapa é combinado logo no diagnóstico.</p>
+                    </details>
+                    <details class="w-faq py-5">
                         <summary class="flex items-start justify-between gap-6 text-white font-medium text-[17px]">Vocês atendem fora de Lavras?<i class="fa-solid fa-plus w-faq-icon text-slate-400 mt-1" aria-hidden="true"></i></summary>
                         <p class="mt-3 text-[15px] text-slate-400 leading-relaxed">Sim. Projetos digitais são conduzidos online para qualquer cidade. Suporte de TI presencial é feito em Lavras-MG e região.</p>
                     </details>
@@ -516,18 +598,21 @@
         <!-- CTA FINAL -->
         <section class="w-section w-divider px-4 sm:px-6">
             <div class="max-w-3xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Conte em dois minutos o que você precisa.</h2>
-                <p class="mt-4 text-lg text-slate-400 leading-relaxed">Respondemos pelo WhatsApp com os próximos passos e, se fizer sentido, agendamos o diagnóstico.</p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Seu negócio já tem reputação. Vamos dar a ela um endereço à altura.</h2>
+                <p class="mt-4 text-lg text-slate-400 leading-relaxed">Monte a proposta em um minuto ou fale direto pelo WhatsApp. Respondemos com os próximos passos e, se fizer sentido, agendamos o diagnóstico.</p>
                 <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                    <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20WiserTech%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="w-btn-primary">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        <span>Falar com a WiserTech</span>
+                    <a href="#diagnostico" class="w-btn-primary">
+                        <span>Montar minha proposta</span>
                     </a>
-                    <button type="button" onclick="switchTab('yser')" class="w-btn-secondary">
-                        <i class="fa-solid fa-cube text-emerald-400" aria-hidden="true"></i>
-                        <span>Conhecer o Yser 3D Lab</span>
-                    </button>
+                    <a href="https://wa.me/5531975095497?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20WiserTech%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="w-btn-secondary">
+                        <i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>
+                        <span>Falar no WhatsApp</span>
+                    </a>
                 </div>
+                <button type="button" onclick="switchTab('yser')" class="mt-8 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-cube text-emerald-400" aria-hidden="true"></i>
+                    Também fazemos impressão 3D e cartões NFC: conheça o Yser 3D Lab
+                </button>
             </div>
         </section>
 
@@ -929,16 +1014,17 @@
                 </a>
             </div>
             <nav aria-label="WiserTech">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">WiserTech</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">WiserTech</p>
                 <ul class="mt-3 space-y-2 text-slate-400">
                     <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
-                    <li><a href="#demo-ia" class="hover:text-white">Demonstração de IA</a></li>
+                    <li><a href="#diagnostico" class="hover:text-white">Montar proposta</a></li>
+                    <li><a href="#demo-ia" class="hover:text-white">Testar a IA</a></li>
                     <li><a href="#processo" class="hover:text-white">Como trabalhamos</a></li>
                     <li><a href="#faq" class="hover:text-white">Dúvidas frequentes</a></li>
                 </ul>
             </nav>
             <nav aria-label="Yser 3D Lab">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Yser 3D Lab</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Yser 3D Lab</p>
                 <ul class="mt-3 space-y-2 text-slate-400">
                     <li><a href="#yser-catalog" class="hover:text-white">Impressão 3D</a></li>
                     <li><a href="#simulator-section" class="hover:text-white">Cartão NFC + QR Code</a></li>
@@ -947,7 +1033,7 @@
             </nav>
         </div>
         <div class="border-t border-white/5">
-            <p class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-500">
+            <p class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-400">
                 &copy; <span id="footer-year">2026</span> WiserTech & Yser 3D Lab · Sites, IA, Consultoria em TI, Manufatura Aditiva 3D & Conectividade.
             </p>
         </div>
@@ -957,7 +1043,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/yser-simulator.js" defer></script>
-    <script src="assets/js/ai-triage/config.js" defer></script>
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/proposal/niches.js" defer></script>
+    <script src="assets/js/proposal/configurator.js" defer></script>
+    <script src="assets/js/proposal/hub.js" defer></script>
     <script src="assets/js/ai-triage/scenarios.js" defer></script>
     <script src="assets/js/ai-triage/providers.js" defer></script>
     <script src="assets/js/ai-triage/widget.js" defer></script>

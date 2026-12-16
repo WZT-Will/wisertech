@@ -29,6 +29,8 @@
         copy: document.getElementById('ai-copy'),
         reset: document.getElementById('ai-reset'),
         send: document.getElementById('ai-send'),
+        summaryTitle: document.getElementById('ai-summary-title'),
+        sendNote: document.getElementById('ai-send-note'),
         mode: document.getElementById('ai-mode')
     };
 
@@ -95,8 +97,16 @@
         });
     }
 
+    function isFaq() { return scenario.mode === 'faq'; }
+
     function renderControls() {
         const step = currentStep();
+        if (isFaq()) {
+            el.options.innerHTML = '';
+            el.input.placeholder = 'Digite sua dúvida…';
+            el.progress.textContent = state.questions.length ? state.questions.length + (state.questions.length > 1 ? ' dúvidas registradas' : ' dúvida registrada') : 'Pergunte o que quiser';
+            return;
+        }
         if (state.done) {
             renderChips(el.options, ['Ver a mensagem do WhatsApp', 'Recomeçar'], function (item) {
                 if (item === 'Recomeçar') return start(scenario.id);
@@ -123,6 +133,7 @@
 
     function askCurrent() {
         const step = currentStep();
+        if (!step && isFaq()) { renderControls(); return Promise.resolve(); }
         if (!step) {
             state.done = true;
             return bot(scenario.closing).then(function () { renderControls(); updateSummary(); });
@@ -170,7 +181,7 @@
             const res = results[0];
             typing.remove();
             addMessage('bot', res.text, res.kind === 'guard' ? 'guard' : 'bot');
-            if (res.logged) { state.questions.push(text); updateSummary(); }
+            if (res.logged || isFaq()) { state.questions.push(text); updateSummary(); renderControls(); }
             const step = currentStep();
             if (!state.done && step) return bot('Seguindo com a triagem: ' + step.question).then(renderControls);
         }).then(function () { setBusy(false); });
@@ -187,8 +198,17 @@
     }
 
     /* ---------- Resumo que chega ao WhatsApp ---------- */
+    function introText() {
+        return isFaq() ? 'Olá! Vim pelo site da WiserTech e tenho algumas dúvidas.' : 'Olá! Vim pelo site e fiz o pré-atendimento.';
+    }
+
     function summaryLines() {
-        const lines = ['Olá! Vim pelo site e fiz o pré-atendimento.'];
+        if (isFaq()) {
+            const out = [introText()];
+            state.questions.forEach(function (q) { out.push('• ' + q); });
+            return out;
+        }
+        const lines = [introText()];
         scenario.steps.forEach(function (s) {
             if (state.answers[s.key]) lines.push('• ' + s.label + ': ' + state.answers[s.key]);
         });
@@ -201,8 +221,37 @@
         el.summaryList.innerHTML = '';
         const intro = document.createElement('p');
         intro.className = 'mb-2';
-        intro.textContent = 'Olá! Vim pelo site e fiz o pré-atendimento.';
+        intro.textContent = introText();
         el.summaryList.appendChild(intro);
+
+        if (isFaq()) {
+            const ul = document.createElement('ul');
+            ul.className = 'space-y-1';
+            if (!state.questions.length) {
+                const li = document.createElement('li');
+                li.className = 'text-slate-500';
+                li.textContent = 'Suas perguntas aparecem aqui.';
+                ul.appendChild(li);
+            }
+            state.questions.forEach(function (q) {
+                const li = document.createElement('li');
+                li.textContent = '• ' + q;
+                ul.appendChild(li);
+            });
+            el.summaryList.appendChild(ul);
+            el.summaryPriority.classList.add('hidden');
+            const ready = state.questions.length > 0;
+            el.summaryStatus.textContent = ready ? 'Pronto para envio' : 'Aguardando perguntas';
+            el.summaryStatus.className = 'text-xs font-medium ' + (ready ? 'text-cyan-300' : 'text-slate-400');
+            el.summaryTitle.textContent = 'Suas dúvidas para a WiserTech';
+            (el.send.querySelector('span') || el.send).textContent = 'Continuar no WhatsApp';
+            el.sendNote.textContent = 'Abre o WhatsApp da WiserTech com as suas perguntas. Um especialista responde por lá.';
+            el.send.href = 'https://wa.me/' + (config.whatsappNumber || '') + '?text=' + encodeURIComponent(summaryLines().join('\n'));
+            return;
+        }
+        el.summaryTitle.textContent = 'Mensagem que chega à equipe';
+        (el.send.querySelector('span') || el.send).textContent = 'Testar envio no WhatsApp';
+        el.sendNote.textContent = '“Testar envio” abre o WhatsApp da WiserTech com este resumo marcado como demonstração. No seu site, ele iria para o seu número.';
 
         const ul = document.createElement('ul');
         ul.className = 'space-y-1';
@@ -244,7 +293,7 @@
         } else {
             el.summaryPriority.classList.add('hidden');
             el.summaryStatus.textContent = 'Preenchendo durante a conversa';
-            el.summaryStatus.className = 'text-xs font-medium text-slate-500';
+            el.summaryStatus.className = 'text-xs font-medium text-slate-400';
         }
         const msg = '[Demonstração do site WiserTech — cenário ' + scenario.tab + ']\n' + summaryLines().join('\n');
         el.send.href = 'https://wa.me/' + (config.whatsappNumber || '') + '?text=' + encodeURIComponent(msg);
@@ -302,7 +351,8 @@
 
     /* Só inicia quando a seção aparece, para não gastar nada no carregamento */
     let started = false;
-    function boot() { if (!started) { started = true; start(root.dataset.default || 'advocacia'); } }
+    function boot() { if (!started) { started = true; start(root.dataset.default || 'wisertech'); } }
+    window.WiserAIDemo = { start: function (id) { started = true; if (!busy) start(id); } };
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(function (entries) {
             if (entries.some(function (e) { return e.isIntersecting; })) { boot(); io.disconnect(); }

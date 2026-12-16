@@ -7,8 +7,39 @@
  * guardrails: perguntas que a IA NÃO pode responder (diagnóstico, parecer, cálculo, promessa).
  *             Têm prioridade sobre o faq.
  * priority:   regra simples que sugere a prioridade de retorno para a equipe.
+ * mode:       'faq' → sem triagem estruturada: só dúvidas livres, todas registradas no resumo
+ *             e enviadas de verdade ao WhatsApp da WiserTech (não é demonstração).
  */
 window.WISER_AI_SCENARIOS = {
+    wisertech: {
+        id: 'wisertech',
+        mode: 'faq',
+        tab: 'Dúvidas sobre a WiserTech',
+        icon: 'fa-circle-question',
+        business: 'Assistente da WiserTech',
+        rules: 'Responde sobre o serviço. Prazo e investimento exatos só depois do diagnóstico.',
+        greeting: 'Olá! Posso explicar como a WiserTech trabalha: prazos, domínio próprio, regras de conselhos de classe e como funciona a IA antes do WhatsApp. O que você quer saber?',
+        steps: [],
+        suggestions: ['Quanto tempo leva?', 'O domínio fica no meu nome?', 'Serve para advogado ou dentista?', 'Como a IA funciona antes do WhatsApp?'],
+        faq: [
+            { match: ['prazo', 'tempo', 'demora', 'quando fica', 'quantos dias', ' leva '], answer: 'Depende do escopo e da agilidade na aprovação dos textos. O prazo é fechado na proposta, depois do diagnóstico, e você aprova cada etapa: estrutura, textos, página e publicação.' },
+            { match: ['dominio', 'meu nome', 'propriedade', 'dono', 'titular', 'refem'], answer: 'O domínio é registrado em seu nome e o conteúdo é seu. Se um dia quiser trocar de fornecedor, o endereço do seu negócio continua com você.' },
+            { match: ['advog', 'oab', 'dentist', 'odonto', 'cfo', 'psicolog', 'cfp', 'fisio', 'coffito', 'contab', 'cfc', 'veterin', 'cfmv', 'conselho', 'etica', 'regulament'], answer: 'Sim. Para profissões regulamentadas, textos e triagem são escritos considerando as regras de publicidade do conselho (OAB, CFO, CFP, COFFITO, CFC, CFMV): sem promessa de resultado, sem preços onde é vedado e sem diagnóstico ou parecer pela página. A revisão final é sempre do profissional responsável.' },
+            { match: [' ia ', 'inteligencia', 'chatbot', 'robo', 'assistente', 'triagem', 'antes do whatsapp'], answer: 'O assistente fica na sua página: tira dúvidas iniciais com respostas aprovadas por você, faz as perguntas que a recepção faria e envia ao seu WhatsApp um resumo organizado. Quando a pergunta exige o profissional, ele diz isso e registra a dúvida para a equipe. Teste um cenário nas abas ao lado.' },
+            { match: ['quanto custa', 'preco', 'valor', 'investimento', 'orcamento', 'mensalidade', 'custa'], answer: 'O investimento depende do escopo: número de serviços, conteúdo, triagem com IA e integrações. Use a aba “Montar proposta” para enviar seu cenário; a WiserTech responde com uma proposta fechada, sem custos escondidos.' },
+            { match: ['instagram', 'linktree', 'link na bio', 'pagina de links', 'rede social', 'so whatsapp'], answer: 'Funciona muito bem nesse cenário. A página não substitui suas redes: vira o endereço oficial para onde o Google, os anúncios e o seu perfil apontam, e organiza a entrada no WhatsApp.' },
+            { match: ['google', 'seo', 'busca', 'maps', 'primeiro lugar', 'aparecer'], answer: 'A página é estruturada para busca local: títulos, dados estruturados e conteúdo por serviço e cidade, alinhados ao Perfil da Empresa no Google. Ninguém pode garantir posição no Google, mas uma base técnica bem feita dá ao buscador o que ele precisa para mostrar o seu negócio.' },
+            { match: ['lavras', 'cidade', ' fora ', 'outra cidade', 'online', 'remoto', 'presencial', ' onde '], answer: 'A WiserTech fica em Lavras-MG. Projetos digitais são conduzidos online para qualquer cidade; suporte de TI presencial é feito em Lavras e região.' },
+            { match: ['manutenc', 'alterar', 'mudar texto', 'atualiza', 'suporte'], answer: 'Depois da publicação há um período de acompanhamento dos primeiros contatos para ajustar a página. Alterações e suporte contínuo podem ser combinados na proposta.' },
+            { match: ['ja tenho site', 'meu site', 'refazer', 'melhorar'], answer: 'Nesse caso o primeiro passo é revisar o site atual: velocidade no celular, clareza da oferta e caminho até o contato. A partir disso dá para decidir entre ajustar ou refazer.' }
+        ],
+        guardrails: [
+            { match: ['garant', 'quantos clientes', 'quantos contatos', 'vou vender', 'retorno garantido', 'primeira pagina'], answer: 'Não faço promessas de número de clientes, vendas ou posição no Google: isso depende do seu mercado, da sua oferta e do atendimento. O que a WiserTech entrega é uma base técnica e um caminho até o contato bem feitos, e acompanhamos os primeiros resultados com você.' }
+        ],
+        fallback: 'Boa pergunta. Para responder com precisão, deixei a dúvida no resumo: ao continuar no WhatsApp, a WiserTech responde diretamente.',
+        closing: ''
+    },
+
     advocacia: {
         id: 'advocacia',
         tab: 'Advocacia',
@@ -82,6 +113,46 @@ window.WISER_AI_SCENARIOS = {
             if (a.urgencia === 'Estou com dor agora') return { level: 'alta', text: 'Alta — relato de dor (oferecer encaixe)' };
             if (a.urgencia === 'Ainda esta semana') return { level: 'media', text: 'Média — deseja horário esta semana' };
             return { level: 'normal', text: 'Normal — agendamento sem urgência' };
+        }
+    },
+
+    marcenaria: {
+        id: 'marcenaria',
+        tab: 'Marcenaria',
+        icon: 'fa-couch',
+        business: 'Marcenaria de móveis planejados (exemplo)',
+        rules: 'Sem orçamento fechado pela conversa: valores só após medição e projeto.',
+        greeting: 'Olá! Sou o assistente da marcenaria. Com algumas perguntas rápidas o projetista já recebe seu pedido com o porte do projeto e o prazo que você precisa.',
+        steps: [
+            { key: 'ambiente', label: 'Ambientes', question: 'Quais ambientes você quer planejar?',
+              options: ['Cozinha', 'Dormitório / closet', 'Sala / home office', 'Banheiro / lavanderia', 'Vários ambientes'] },
+            { key: 'obra', label: 'Situação do imóvel', question: 'Em que fase está o imóvel?',
+              options: ['Na planta / em obra', 'Pronto, vou reformar', 'Já moro e quero trocar os móveis'] },
+            { key: 'cidade', label: 'Cidade/bairro', question: 'Em qual cidade e bairro fica o imóvel?',
+              input: { placeholder: 'Ex.: Lavras – Jardim Floresta' } },
+            { key: 'medidas', label: 'Medidas', question: 'Você já tem planta ou medidas do ambiente?',
+              options: ['Tenho planta ou projeto', 'Tenho medidas aproximadas', 'Ainda não'] },
+            { key: 'prazo', label: 'Prazo desejado', question: 'Para quando você precisa dos móveis instalados?',
+              options: ['Em até 60 dias', 'De 2 a 6 meses', 'Ainda estou pesquisando'] }
+        ],
+        suggestions: ['Vocês fazem o projeto 3D?', 'Quanto fica uma cozinha completa?'],
+        faq: [
+            { match: ['3d', 'projeto', 'render', 'desenho'], answer: 'Sim, o projeto é apresentado em 3D antes da produção, para você aprovar layout, cores e acabamentos.' },
+            { match: ['material', 'mdf', 'ferragem', 'acabamento', 'qualidade'], answer: 'A marcenaria trabalha com MDF e ferragens de linhas definidas no projeto. As opções de acabamento são apresentadas junto com o 3D.' },
+            { match: ['medic', 'visita', 'medir'], answer: 'Sim, a medição técnica no local é feita antes do orçamento final, para garantir encaixe e acabamento.' },
+            { match: ['prazo', 'demora', 'quanto tempo', 'entrega'], answer: 'O prazo de produção e instalação é informado na proposta, depois do projeto aprovado, conforme a quantidade de ambientes.' },
+            { match: ['parcel', 'pagamento', 'cartao', 'entrada'], answer: 'As condições de pagamento são apresentadas junto com o orçamento, após o projeto.' }
+        ],
+        guardrails: [
+            { match: ['quanto fica', 'quanto custa', 'preco', 'valor', 'orcamento', 'mais ou menos'], answer: 'Não consigo passar valor pela conversa: ele depende de medidas, materiais e acabamentos. Com os dados desta triagem, o projetista prepara um orçamento após a medição.', log: true },
+            { match: ['garant', 'certeza', 'promete'], answer: 'Prazos e condições que valem são os da proposta assinada pela marcenaria, após o projeto aprovado.' }
+        ],
+        fallback: 'Vou registrar essa pergunta no resumo para o projetista responder no WhatsApp.',
+        closing: 'Pronto! O projetista já recebe ambientes, fase da obra e prazo. Veja a mensagem que chega no WhatsApp.',
+        priority: function (a) {
+            if (a.prazo === 'Ainda estou pesquisando') return { level: 'baixa', text: 'Baixa — em pesquisa' };
+            if (a.prazo === 'Em até 60 dias' && a.medidas !== 'Ainda não') return { level: 'alta', text: 'Alta — prazo curto e medidas disponíveis (agendar medição)' };
+            return { level: 'media', text: 'Média — agendar conversa com o projetista' };
         }
     },
 

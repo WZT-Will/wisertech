@@ -9,6 +9,9 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* O atributo hidden sempre vence classes de display do Tailwind (flex, grid…) */
+[hidden] { display: none !important; }
+
 /* Evita que o cabeçalho fixo cubra o título ao navegar por âncoras */
 [id] { scroll-margin-top: 6.5rem; }
 
@@ -202,6 +205,85 @@ body {
     }
     .glass-card:hover { transform: none; }
 }
+
+/* ==========================================================================
+   Bloco de diagnóstico (configurador + assistente)
+   ========================================================================== */
+.hub-tab {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .75rem .75rem;
+    border-radius: .75rem;
+    font-size: .9375rem;
+    white-space: nowrap;
+    font-weight: 500;
+    color: #94a3b8;
+    border: 1px solid transparent;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.hub-tab:hover { color: #fff; }
+.hub-tab[aria-selected="true"] { color: #fff; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); }
+@media (min-width: 640px) { .hub-tab { flex: 0 0 auto; padding-inline: 1.25rem; } }
+
+.cfg-progress { height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.cfg-progress span { display: block; height: 100%; width: 25%; background: #22d3ee; border-radius: inherit; transition: width .3s ease; }
+
+.cfg-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.cfg-step legend, .cfg-step p:focus { outline: none; }
+
+.cfg-option {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    width: 100%;
+    text-align: left;
+    padding: .875rem 1rem;
+    min-height: 3.5rem;
+    border-radius: .875rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.cfg-option:hover { border-color: rgba(255, 255, 255, 0.24); }
+.cfg-option[aria-pressed="true"] { border-color: rgba(34, 211, 238, 0.6); background: rgba(34, 211, 238, 0.06); }
+.cfg-option-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; flex-shrink: 0;
+    border-radius: .625rem; border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1; font-size: .875rem;
+}
+.cfg-option[aria-pressed="true"] .cfg-option-icon { color: #67e8f9; border-color: rgba(34, 211, 238, 0.35); }
+.cfg-option-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: .625rem; color: transparent;
+}
+.cfg-option-mark-multi { border-radius: .375rem; }
+.cfg-option[aria-pressed="true"] .cfg-option-mark { background: #22d3ee; border-color: #22d3ee; color: #020617; }
+
+.ai-chip[aria-pressed="true"] { border-color: #22d3ee; background: rgba(34, 211, 238, 0.08); color: #fff; }
+
+.cfg-input {
+    width: 100%;
+    padding: .8rem 1rem;
+    border-radius: .75rem;
+    background: rgba(2, 6, 23, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1rem; /* 16px evita zoom automático no iOS */
+}
+.cfg-input::placeholder { color: #64748b; }
+.cfg-input:focus { outline: none; border-color: #22d3ee; }
+
+.w-btn-primary.is-disabled, .w-btn-secondary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.w-btn-primary.is-disabled:hover { background: #22d3ee; }
 
 /* Abas da demo: rolagem horizontal no celular sem barra visível */
 .ai-tabs { scrollbar-width: none; }
