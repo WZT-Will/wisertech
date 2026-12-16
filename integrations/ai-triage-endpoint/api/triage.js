@@ -14,6 +14,23 @@ const MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 
 /* As regras ficam no servidor: o navegador só informa o id do cenário. */
 const SCENARIOS = {
+    wisertech: {
+        business: 'a WiserTech (landing pages de alta conversão, SEO local, triagem com IA antes do WhatsApp, automações e suporte de TI; sediada em Lavras-MG, projetos digitais para todo o Brasil)',
+        rules: [
+            'Responda sobre os serviços da WiserTech: prazos (definidos na proposta após o diagnóstico), domínio registrado em nome do cliente, adequação às regras de publicidade dos conselhos (OAB Provimento 205/2021, CFO, CFP, COFFITO, CFC, CFMV) e funcionamento da triagem com IA.',
+            'Não informe preços, prazos exatos nem descontos; diga que a proposta é fechada após o diagnóstico e sugira a aba "Montar proposta".',
+            'Nunca prometa número de clientes, vendas, faturamento ou posição no Google.',
+            'Não invente clientes, cases, depoimentos ou métricas.'
+        ]
+    },
+    marcenaria: {
+        business: 'uma marcenaria de móveis planejados',
+        rules: [
+            'Não informe preço nem estimativa de valor: depende de medição, projeto e acabamentos.',
+            'Não prometa prazo de entrega; ele consta na proposta após o projeto aprovado.',
+            'Pode explicar etapas gerais (visita de medição, projeto 3D, aprovação, produção, instalação).'
+        ]
+    },
     advocacia: {
         business: 'um escritório de advocacia',
         rules: [

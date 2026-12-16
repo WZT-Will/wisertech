@@ -13,9 +13,11 @@
             .toLowerCase().replace(/\s+/g, ' ').trim();
     }
 
+    /* Palavras-chave com espaços nas pontas (ex.: ' ia ') só casam com a palavra inteira */
     function findMatch(entries, normalized) {
+        const padded = ' ' + normalized.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
         return (entries || []).find(function (entry) {
-            return entry.match.some(function (kw) { return normalized.indexOf(kw) !== -1; });
+            return entry.match.some(function (kw) { return padded.indexOf(kw) !== -1; });
         });
     }
 
