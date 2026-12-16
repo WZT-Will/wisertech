@@ -1,9 +1,27 @@
 /* ==========================================================================
+   Paleta oficial — Manual de Identidade Visual WiserTech v2.0
+   ========================================================================== */
+:root {
+    --wt-midnight: #080c14;   /* Midnight Dark: fundo do site e base do logo */
+    --wt-slate: #0f172a;      /* Slate Glass: cards, painéis e menus */
+    --wt-cyan: #06b6d4;       /* Wiser Cyan: destaque "Tech", ícones, bordas ativas */
+    --wt-cyan-light: #22d3ee; /* hover / foco sobre fundo escuro */
+    --wt-teal: #14b8a6;       /* Wiser Teal: transição do gradiente e CTAs */
+    --wt-blue: #3b82f6;       /* Electric Blue: fechamento do gradiente */
+    --wt-emerald: #10b981;    /* Yser Emerald: Yser 3D Lab e WhatsApp */
+    --wt-gradient: linear-gradient(135deg, var(--wt-cyan) 0%, var(--wt-teal) 50%, var(--wt-blue) 100%);
+}
+
+/* Wordmark: "Wiser" em branco + "Tech" em Wiser Cyan, Inter ExtraBold */
+.brand-wordmark { font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+.brand-tech { color: var(--wt-cyan); }
+
+/* ==========================================================================
    Base compartilhada (WiserTech + Yser 3D Lab)
    ========================================================================== */
 body {
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background-color: #080c14;
+    background-color: var(--wt-midnight);
     color: #f8fafc;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
@@ -22,7 +40,7 @@ body {
     z-index: 100;
     padding: .75rem 1rem;
     border-radius: .75rem;
-    background: #22d3ee;
+    background: var(--wt-cyan-light);
     color: #020617;
     font-weight: 600;
     transition: top .15s ease;
@@ -30,13 +48,13 @@ body {
 .skip-link:focus { top: 1rem; }
 
 :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid var(--wt-cyan-light);
     outline-offset: 3px;
     border-radius: 6px;
 }
 
 .glass-panel {
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(15, 23, 42, 0.75); /* Slate Glass */
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -50,9 +68,9 @@ body {
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #080c14; }
+::-webkit-scrollbar-track { background: var(--wt-midnight); }
 ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+::-webkit-scrollbar-thumb:hover { background: var(--wt-cyan); }
 
 /* ==========================================================================
    Yser 3D Lab (estilos originais, mantidos)
@@ -79,7 +97,7 @@ body {
 .card-ratio-large { aspect-ratio: 120 / 80; width: 100%; max-width: 440px; }
 .card-ratio-standard { aspect-ratio: 85 / 54; width: 100%; max-width: 360px; }
 .text-gradient-wiser {
-    background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 50%, #3b82f6 100%);
+    background: var(--wt-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -91,7 +109,7 @@ body {
 
 /* ==========================================================================
    WiserTech — sistema visual sóbrio
-   Paleta: slate neutro + um único destaque (cyan-400 #22d3ee) para ações.
+   Paleta: slate neutro + destaques da paleta oficial (cyan, teal, blue).
    ========================================================================== */
 .w-section { padding-block: 4.5rem; }
 @media (min-width: 640px) { .w-section { padding-block: 6.5rem; } }
@@ -135,12 +153,12 @@ body {
     white-space: nowrap;
     padding: .875rem 1.5rem;
     border-radius: .75rem;
-    background: #22d3ee;
+    background: linear-gradient(135deg, var(--wt-cyan) 0%, var(--wt-teal) 100%);
     color: #020617;
-    font-weight: 600;
-    transition: background-color .15s ease;
+    font-weight: 700;
+    transition: filter .15s ease, box-shadow .15s ease;
 }
-.w-btn-primary:hover { background: #67e8f9; }
+.w-btn-primary:hover { filter: brightness(1.1); box-shadow: 0 8px 24px -10px rgba(20, 184, 166, 0.6); }
 
 .w-btn-secondary {
     display: inline-flex;
@@ -157,7 +175,7 @@ body {
 }
 .w-btn-secondary:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.03); }
 
-.w-check { color: #22d3ee; }
+.w-check { color: var(--wt-cyan-light); }
 
 /* FAQ */
 .w-faq summary { list-style: none; cursor: pointer; }
@@ -181,7 +199,7 @@ body {
     color: #e2e8f0;
     transition: border-color .15s ease, background-color .15s ease;
 }
-.ai-chip:hover { border-color: #22d3ee; background: rgba(34, 211, 238, 0.06); }
+.ai-chip:hover { border-color: var(--wt-cyan); background: rgba(34, 211, 238, 0.06); }
 .ai-tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.16); }
 .ai-typing span {
     display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 999px;
@@ -229,7 +247,7 @@ body {
 @media (min-width: 640px) { .hub-tab { flex: 0 0 auto; padding-inline: 1.25rem; } }
 
 .cfg-progress { height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-.cfg-progress span { display: block; height: 100%; width: 25%; background: #22d3ee; border-radius: inherit; transition: width .3s ease; }
+.cfg-progress span { display: block; height: 100%; width: 25%; background: var(--wt-gradient); border-radius: inherit; transition: width .3s ease; }
 
 .cfg-step { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cfg-step legend, .cfg-step p:focus { outline: none; }
@@ -263,9 +281,9 @@ body {
     font-size: .625rem; color: transparent;
 }
 .cfg-option-mark-multi { border-radius: .375rem; }
-.cfg-option[aria-pressed="true"] .cfg-option-mark { background: #22d3ee; border-color: #22d3ee; color: #020617; }
+.cfg-option[aria-pressed="true"] .cfg-option-mark { background: var(--wt-cyan); border-color: var(--wt-cyan); color: #020617; }
 
-.ai-chip[aria-pressed="true"] { border-color: #22d3ee; background: rgba(34, 211, 238, 0.08); color: #fff; }
+.ai-chip[aria-pressed="true"] { border-color: var(--wt-cyan); background: rgba(34, 211, 238, 0.08); color: #fff; }
 
 .cfg-input {
     width: 100%;
@@ -277,13 +295,13 @@ body {
     font-size: 1rem; /* 16px evita zoom automático no iOS */
 }
 .cfg-input::placeholder { color: #64748b; }
-.cfg-input:focus { outline: none; border-color: #22d3ee; }
+.cfg-input:focus { outline: none; border-color: var(--wt-cyan); }
 
 .w-btn-primary.is-disabled, .w-btn-secondary:disabled {
     opacity: .45;
     cursor: not-allowed;
 }
-.w-btn-primary.is-disabled:hover { background: #22d3ee; }
+.w-btn-primary.is-disabled:hover { filter: none; box-shadow: none; }
 
 /* Abas da demo: rolagem horizontal no celular sem barra visível */
 .ai-tabs { scrollbar-width: none; }
