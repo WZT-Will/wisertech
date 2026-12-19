@@ -308,7 +308,7 @@ body {
 .ai-tabs::-webkit-scrollbar { display: none; }
 
 /* Aviso de cookies (assets/js/analytics.js) */
-.cookie-banner {
+.wt-aviso {
     position: fixed;
     left: 1rem;
     right: 1rem;
@@ -319,11 +319,11 @@ body {
     border-radius: 1rem;
     box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
 }
-.cookie-banner__text { font-size: .875rem; line-height: 1.5; color: #cbd5e1; }
-.cookie-banner__actions { margin-top: 1rem; display: flex; gap: .75rem; justify-content: flex-end; }
-.cookie-banner__btn { padding: .625rem 1.25rem; font-size: .875rem; }
-.cookie-banner__link { color: var(--wt-cyan-light); text-decoration: underline; }
-.cookie-banner__link:hover { color: #fff; }
+.wt-aviso__texto { font-size: .875rem; line-height: 1.5; color: #cbd5e1; }
+.wt-aviso__acoes { margin-top: 1rem; display: flex; gap: .75rem; justify-content: flex-end; }
+.wt-aviso__botao { padding: .625rem 1.25rem; font-size: .875rem; }
+.wt-aviso__link { color: var(--wt-cyan-light); text-decoration: underline; }
+.wt-aviso__link:hover { color: #fff; }
 
 /* Página de política de privacidade */
 .privacy > p, .privacy li { color: #cbd5e1; line-height: 1.75; }

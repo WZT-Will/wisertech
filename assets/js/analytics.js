@@ -97,15 +97,15 @@
 
     function buildBanner() {
         const box = document.createElement('div');
-        box.id = 'cookie-banner';
-        box.className = 'cookie-banner glass-panel';
+        box.id = 'wt-aviso-dados';
+        box.className = 'wt-aviso glass-panel';
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-live', 'polite');
-        box.setAttribute('aria-label', 'Aviso de cookies');
+        box.setAttribute('aria-label', 'Preferências de privacidade');
         box.hidden = true;
 
         const p = document.createElement('p');
-        p.className = 'cookie-banner__text';
+        p.className = 'wt-aviso__texto';
         const tools = [];
         if (base.gaMeasurementId) tools.push('Google Analytics');
         if (base.clarityProjectId) tools.push('Microsoft Clarity');
@@ -113,19 +113,19 @@
             ' para entender como o site é usado e melhorá-lo. Nenhum dado é usado para anúncios. ';
         const more = document.createElement('a');
         more.href = 'privacidade.html';
-        more.className = 'cookie-banner__link';
+        more.className = 'wt-aviso__link';
         more.textContent = 'Política de privacidade';
         p.appendChild(more);
 
         const actions = document.createElement('div');
-        actions.className = 'cookie-banner__actions';
+        actions.className = 'wt-aviso__acoes';
         const reject = document.createElement('button');
         reject.type = 'button';
-        reject.className = 'w-btn-secondary cookie-banner__btn';
+        reject.className = 'w-btn-secondary wt-aviso__botao';
         reject.textContent = 'Recusar';
         const accept = document.createElement('button');
         accept.type = 'button';
-        accept.className = 'w-btn-primary cookie-banner__btn';
+        accept.className = 'w-btn-primary wt-aviso__botao';
         accept.textContent = 'Aceitar';
 
         function choose(value) {
