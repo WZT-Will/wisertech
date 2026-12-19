@@ -9,7 +9,8 @@ Site estático (HTML + Tailwind via CDN), sem etapa de build. Duas áreas na mes
 ```
 index.html                       marcação das duas áreas, SEO e metadados
 assets/css/site.css              estilos próprios (WiserTech, Yser e acessibilidade)
-assets/js/config.js              contatos (WhatsApp, e-mail), endpoints e modo da IA (sem chaves aqui)
+assets/js/config.js              contatos, endpoints, modo da IA e IDs de medição (sem chaves aqui)
+assets/js/analytics.js           Google Analytics 4 + Microsoft Clarity, aviso de cookies e eventos de conversão
 assets/js/tailwind.config.js     cores e animações do Tailwind
 assets/js/main.js                abas WiserTech/Yser, menu mobile, links diretos (#yser, #diagnostico…)
 assets/js/yser-simulator.js      simulador do Cartão NFC + Link to Me (Yser 3D Lab)
@@ -32,3 +33,13 @@ e abra `http://localhost:3000`. Links diretos: `/#yser` abre o Yser 3D Lab,
 
 Tudo funciona sem backend: a IA responde em modo local e o e-mail usa `mailto:`.
 Para ligar serviços reais, veja `integrations/ai-triage-endpoint/README.md` e ajuste `assets/js/config.js`.
+
+## Medição de acessos
+
+`assets/js/analytics.js` carrega o Google Analytics 4 e o Microsoft Clarity com os IDs de `WISER_ANALYTICS`
+(em `config.js`) e mostra o aviso de cookies (LGPD). Antes do "Aceitar", o GA4 só recebe sinais anônimos,
+sem cookies, e o Clarity não carrega. Em `localhost` nada é enviado: os eventos aparecem só no console.
+
+Eventos enviados: `whatsapp_click` e `email_click` (com a seção de origem), `site_tab`, `hub_tab`,
+`proposal_start`, `proposal_built`, `proposal_email`, `ai_scenario`, `ai_question` (sem o texto digitado),
+`ai_triage_complete` e `consent_choice`. Para registrar outro: `window.wiserTrack('nome', { parametros })`.

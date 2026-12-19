@@ -11,6 +11,7 @@
     const contact = window.WISER_CONTACT || {};
     const cfg = window.WISER_PROPOSAL_CONFIG || {};
     const TOTAL = 4;
+    function track(name, params) { if (window.wiserTrack) window.wiserTrack(name, params); }
 
     const el = {
         steps: document.getElementById('cfg-steps'),
@@ -84,6 +85,7 @@
         const grid = h('div', 'mt-6 grid sm:grid-cols-2 gap-3');
         data.niches.forEach(function (n) {
             grid.appendChild(optionButton(n, state.niche === n.id, function () {
+                if (!state.niche) track('proposal_start', { nicho: n.id });
                 if (state.niche !== n.id) state.specialty = null;
                 state.niche = n.id;
                 update();
@@ -218,6 +220,12 @@
         state.done = true;
         render(true);
         update();
+        track('proposal_built', {
+            nicho: state.niche,
+            especialidade: state.specialty || '',
+            situacao: state.situation,
+            modulos: state.modules.join(',')
+        });
         if (window.matchMedia && !window.matchMedia('(min-width: 1024px)').matches) {
             el.result.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
@@ -340,6 +348,7 @@
     }
 
     function sendEmail(email) {
+        track('proposal_email', { nicho: state.niche, metodo: cfg.emailEndpoint ? 'servidor' : 'mailto' });
         if (!cfg.emailEndpoint) return mailtoFallback(email);
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = setTimeout(function () { if (controller) controller.abort(); }, cfg.timeoutMs || 8000);

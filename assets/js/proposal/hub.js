@@ -20,7 +20,10 @@
     }
 
     tabs.forEach(function (tab, i) {
-        tab.addEventListener('click', function () { show(tab.dataset.mode); });
+        tab.addEventListener('click', function () {
+            show(tab.dataset.mode);
+            if (window.wiserTrack) window.wiserTrack('hub_tab', { aba: tab.dataset.mode });
+        });
         tab.addEventListener('keydown', function (e) {
             if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
             e.preventDefault();
