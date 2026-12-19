@@ -12,6 +12,19 @@ window.WISER_CONTACT = {
 };
 
 /*
+ * Medição de acessos (assets/js/analytics.js).
+ *
+ * gaMeasurementId:  ID de medição do Google Analytics 4 (formato G-XXXXXXX). Vazio = desligado.
+ * clarityProjectId: ID do projeto no Microsoft Clarity (clarity.microsoft.com → Settings). Vazio = desligado.
+ * debug:            true mostra no console cada evento enviado (útil para testar).
+ */
+window.WISER_ANALYTICS = {
+    gaMeasurementId: 'G-BR7H033EH8',
+    clarityProjectId: 'zvliw6uyf0',
+    debug: false
+};
+
+/*
  * Configurador "Montar proposta por nicho".
  *
  * emailEndpoint: vazio → o botão "receber por e-mail" abre o app de e-mail do visitante

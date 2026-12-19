@@ -52,6 +52,7 @@
     <!-- Fontes e ícones -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -128,7 +129,7 @@
     <main id="view-wiser" class="pt-28 transition-opacity duration-300">
 
         <!-- HERO -->
-        <section class="px-4 sm:px-6 max-w-6xl mx-auto pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <section data-track-place="topo" class="px-4 sm:px-6 max-w-6xl mx-auto pt-10 pb-16 sm:pt-16 sm:pb-24">
             <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                 <div class="lg:col-span-7">
                     <p class="w-eyebrow mb-5">Landing pages · IA aplicada · Lavras-MG e todo o Brasil</p>
@@ -383,7 +384,7 @@
                             <p class="mt-6 text-xs text-slate-400 leading-relaxed">Prazo e investimento são confirmados depois de uma conversa de diagnóstico. A revisão final dos textos é sempre sua.</p>
 
                             <div class="mt-auto pt-6">
-                                <a id="cfg-send" role="button" target="_blank" rel="noopener" class="w-btn-primary w-full is-disabled" aria-disabled="true">
+                                <a id="cfg-send" data-track-origin="proposta" role="button" target="_blank" rel="noopener" class="w-btn-primary w-full is-disabled" aria-disabled="true">
                                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                                     <span>Enviar diagnóstico para o WhatsApp</span>
                                 </a>
@@ -458,7 +459,7 @@
                                         <p id="ai-summary-priority" class="hidden mt-3 pt-3 border-t border-white/10 text-cyan-200 text-[13px]"></p>
                                     </div>
                                     <div class="mt-4 flex flex-wrap gap-2">
-                                        <a id="ai-send" href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="w-btn-secondary px-4 py-2 text-sm"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i><span>Continuar no WhatsApp</span></a>
+                                        <a id="ai-send" data-track-origin="demo_ia" href="https://wa.me/5531975095497" target="_blank" rel="noopener" class="w-btn-secondary px-4 py-2 text-sm"><i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i><span>Continuar no WhatsApp</span></a>
                                         <button id="ai-copy" type="button" class="w-btn-secondary px-4 py-2 text-sm">Copiar resumo</button>
                                         <button id="ai-reset" type="button" class="w-btn-secondary px-4 py-2 text-sm">Recomeçar</button>
                                     </div>
@@ -603,7 +604,7 @@
         </section>
 
         <!-- CTA FINAL -->
-        <section class="w-section w-divider px-4 sm:px-6">
+        <section data-track-place="chamada_final" class="w-section w-divider px-4 sm:px-6">
             <div class="max-w-3xl mx-auto text-center">
                 <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Seu negócio já tem reputação. Vamos dar a ela um endereço à altura.</h2>
                 <p class="mt-4 text-lg text-slate-400 leading-relaxed">Monte a proposta em um minuto ou fale direto pelo WhatsApp. Respondemos com os próximos passos e, se fizer sentido, agendamos o diagnóstico.</p>
@@ -631,7 +632,7 @@
     <main id="view-yser" class="pt-28 pb-20 hidden transition-opacity duration-300">
         
         <!-- Yser Hero -->
-        <section class="px-4 sm:px-6 max-w-7xl mx-auto pt-8 pb-16 text-center">
+        <section data-track-place="yser_topo" class="px-4 sm:px-6 max-w-7xl mx-auto pt-8 pb-16 text-center">
             <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold mb-6 border border-emerald-500/30">
                 <i class="fa-solid fa-cube"></i>
                 <span>Iniciativa WiserTech • Impressão 3D & Conectividade Smart</span>
@@ -1042,6 +1043,7 @@
         <div class="border-t border-white/5">
             <p class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-400">
                 &copy; <span id="footer-year">2026</span> WiserTech & Yser 3D Lab · Sites, IA, Consultoria em TI, Manufatura Aditiva 3D & Conectividade.
+                <a href="#" data-cookie-preferences hidden class="ml-2 underline hover:text-white">Preferências de cookies</a>
             </p>
         </div>
     </footer>
@@ -1051,6 +1053,7 @@
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/yser-simulator.js" defer></script>
     <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/analytics.js" defer></script>
     <script src="assets/js/proposal/niches.js" defer></script>
     <script src="assets/js/proposal/configurator.js" defer></script>
     <script src="assets/js/proposal/hub.js" defer></script>

@@ -306,3 +306,19 @@ body {
 /* Abas da demo: rolagem horizontal no celular sem barra visível */
 .ai-tabs { scrollbar-width: none; }
 .ai-tabs::-webkit-scrollbar { display: none; }
+
+/* Aviso de cookies (assets/js/analytics.js) */
+.cookie-banner {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 90;
+    max-width: 28rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+}
+.cookie-banner__text { font-size: .875rem; line-height: 1.5; color: #cbd5e1; }
+.cookie-banner__actions { margin-top: 1rem; display: flex; gap: .75rem; justify-content: flex-end; }
+.cookie-banner__btn { padding: .625rem 1.25rem; font-size: .875rem; }

@@ -30,6 +30,7 @@
     /* Mantém a assinatura original usada pelos botões (onclick="switchTab('yser')") */
     window.switchTab = function (tab) {
         showView(tab);
+        if (window.wiserTrack) window.wiserTrack('site_tab', { aba: tab === 'yser' ? 'yser_3d_lab' : 'wisertech' });
         if (history.replaceState) history.replaceState(null, '', tab === 'yser' ? '#yser' : location.pathname + location.search);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };

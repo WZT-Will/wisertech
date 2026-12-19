@@ -37,6 +37,7 @@
     let scenario = null;
     let state = null;
     let busy = false;
+    function track(name, params) { if (window.wiserTrack) window.wiserTrack(name, params); }
 
     function delay() {
         return new Promise(function (resolve) { setTimeout(resolve, config.typingDelayMs || 0); });
@@ -136,6 +137,7 @@
         if (!step && isFaq()) { renderControls(); return Promise.resolve(); }
         if (!step) {
             state.done = true;
+            track('ai_triage_complete', { cenario: scenario.id });
             return bot(scenario.closing).then(function () { renderControls(); updateSummary(); });
         }
         return bot(step.question).then(renderControls);
@@ -171,6 +173,7 @@
     }
 
     function askQuestion(text) {
+        track('ai_question', { cenario: scenario.id }); // só a contagem: o texto digitado não é enviado
         setBusy(true);
         addMessage('user', text);
         const typing = showTyping();
@@ -320,7 +323,11 @@
     }
 
     el.tabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () { if (!busy) start(tab.dataset.scenario); });
+        tab.addEventListener('click', function () {
+            if (busy) return;
+            start(tab.dataset.scenario);
+            track('ai_scenario', { cenario: tab.dataset.scenario });
+        });
         tab.addEventListener('keydown', function (e) {
             if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
             const next = el.tabs[(index + (e.key === 'ArrowRight' ? 1 : el.tabs.length - 1)) % el.tabs.length];
