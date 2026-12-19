@@ -157,6 +157,7 @@
         input.id = id;
         input.type = 'text';
         input.maxLength = 80;
+        input.setAttribute('data-clarity-mask', 'true'); // o Clarity nunca grava o que o visitante digita
         input.placeholder = placeholder;
         input.autocomplete = autocomplete;
         input.value = value;

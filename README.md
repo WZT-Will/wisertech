@@ -8,6 +8,7 @@ Site estático (HTML + Tailwind via CDN), sem etapa de build. Duas áreas na mes
 
 ```
 index.html                       marcação das duas áreas, SEO e metadados
+privacidade.html                 política de privacidade (LGPD), linkada no rodapé e no aviso de cookies
 assets/css/site.css              estilos próprios (WiserTech, Yser e acessibilidade)
 assets/js/config.js              contatos, endpoints, modo da IA e IDs de medição (sem chaves aqui)
 assets/js/analytics.js           Google Analytics 4 + Microsoft Clarity, aviso de cookies e eventos de conversão

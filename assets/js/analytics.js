@@ -110,7 +110,12 @@
         if (base.gaMeasurementId) tools.push('Google Analytics');
         if (base.clarityProjectId) tools.push('Microsoft Clarity');
         p.textContent = 'Usamos cookies de medição' + (tools.length ? ' (' + tools.join(' e ') + ')' : '') +
-            ' para entender como o site é usado e melhorá-lo. Nenhum dado é usado para anúncios.';
+            ' para entender como o site é usado e melhorá-lo. Nenhum dado é usado para anúncios. ';
+        const more = document.createElement('a');
+        more.href = 'privacidade.html';
+        more.className = 'cookie-banner__link';
+        more.textContent = 'Política de privacidade';
+        p.appendChild(more);
 
         const actions = document.createElement('div');
         actions.className = 'cookie-banner__actions';
