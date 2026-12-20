@@ -1,0 +1,7 @@
+{
+    "redirects": [
+        { "source": "/política-de-privacidade", "destination": "/privacidade.html", "permanent": true },
+        { "source": "/pol%C3%ADtica-de-privacidade", "destination": "/privacidade.html", "permanent": true },
+        { "source": "/politica-de-privacidade", "destination": "/privacidade.html", "permanent": true }
+    ]
+}
