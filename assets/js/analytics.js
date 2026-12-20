@@ -112,7 +112,7 @@
         p.textContent = 'Usamos cookies de medição' + (tools.length ? ' (' + tools.join(' e ') + ')' : '') +
             ' para entender como o site é usado e melhorá-lo. Nenhum dado é usado para anúncios. ';
         const more = document.createElement('a');
-        more.href = 'privacidade.html';
+        more.href = '/privacidade.html';
         more.className = 'wt-aviso__link';
         more.textContent = 'Política de privacidade';
         p.appendChild(more);
