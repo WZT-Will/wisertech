@@ -24,7 +24,25 @@ assets/js/ai-triage/             assistente de IA (segunda aba do mesmo bloco)
   providers.js                   respostas locais ou via endpoint de IA
   widget.js                      interface do chat e resumo para o WhatsApp
 integrations/ai-triage-endpoint/ endpoints opcionais: IA (api/triage.js) e e-mail (api/proposal-email.js)
+lavras/                          páginas locais por profissão (SEO local), GERADAS: não edite à mão
+  index.html                     índice "Sites para profissionais e negócios em Lavras"
+  <profissao>/index.html         advogados, dentistas, psicologos, fisioterapeutas, contadores, veterinarios
+tools/paginas-locais/            gerador das páginas locais
+  dados.mjs                      textos de cada profissão, cidades atendidas e contatos
+  gerar.mjs                      monta lavras/**/index.html e sitemap.xml
+sitemap.xml, robots.txt          mapa do site para o Google (o sitemap também é gerado)
 ```
+
+## Páginas locais por profissão
+
+Os textos ficam em `tools/paginas-locais/dados.mjs`. Depois de editar (ou para incluir uma profissão),
+gere de novo na raiz do repositório e faça commit dos HTML gerados:
+
+```
+node tools/paginas-locais/gerar.mjs
+```
+
+O site continua sem etapa de build na Vercel: o gerador roda só na sua máquina.
 
 Para testar localmente, sirva a pasta com qualquer servidor estático (ex.: `npx serve .`)
 e abra `http://localhost:3000`. Links diretos: `/#yser` abre o Yser 3D Lab,
